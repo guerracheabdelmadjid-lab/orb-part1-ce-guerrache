@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b182e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ORB Part I">
+<title>C/E A.GUERRACHE — ORB Part I (Oil Record Book)</title>
+<link id="dynamic-favicon" rel="icon" type="image/jpeg" href="./1000029008.jpg">
+<link id="dynamic-apple-icon" rel="apple-touch-icon" href="./1000029008.jpg">
+<link rel="manifest" href="./manifest.json">
+<style>
+:root{
+  --bg:#0b1526;
+  --surface:#122038;
+  --surface2:#192b4a;
+  --border:#263e66;
+  --text:#f0f5ff;
+  --muted:#94abc9;
+  --primary:#2596ff;
+  --primary-dark:#1268c4;
+  --accent:#00d4ff;
+  --ok:#16c784;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --radius:14px;
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+}
+body.light{
+  --bg:#eef3f9;
+  --surface:#ffffff;
+  --surface2:#f5f8fc;
+  --border:#cfdbe9;
+  --text:#0d1f3c;
+  --muted:#516582;
+  --primary:#0e6bd6;
+  --primary-dark:#0a4ea0;
+  --accent:#0284c7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+button,input,select,textarea{font-family:inherit;}
+
+/* ===== HOME SCREEN ===== */
+#home-screen{
+  position:fixed;inset:0;z-index:1000;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(16px + var(--safe-top)) 16px calc(20px + var(--safe-bottom));
+  background-color:#063982;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  overflow-y:auto;transition:opacity .3s ease,transform .3s ease;
+}
+#home-screen.hidden{opacity:0;pointer-events:none;transform:scale(1.03);display:none;}
+#home-screen::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(4,18,44,.48) 0%,rgba(5,24,56,.34) 45%,rgba(5,18,40,.82) 100%);
+  pointer-events:none;
+}
+.home-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.glass-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:999px;
+  background:rgba(10,24,52,.52);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.26);color:#fff;font-size:12px;font-weight:700;cursor:pointer;
+}
+.home-hero{text-align:center;margin:14px auto 12px;max-width:460px;width:100%;}
+.home-app-icon{
+  width:78px;height:78px;border-radius:20px;object-fit:cover;
+  border:2px solid rgba(255,255,255,.45);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(0,212,255,.35);
+  margin-bottom:10px;background:#0b182e;
+}
+.home-title{
+  margin:0;font-size:26px;font-weight:900;letter-spacing:.7px;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.55);
+}
+.home-sub{
+  margin:4px 0 10px;font-size:12px;font-weight:700;letter-spacing:1.2px;
+  color:#bae6fd;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6);
+}
+.home-vessel-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(8,22,48,.58);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.28);color:#fff;font-size:12px;font-weight:700;
+}
+.home-status-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px auto 14px;max-width:460px;width:100%;
+}
+.home-stat{
+  background:rgba(8,22,48,.58);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 6px;text-align:center;color:#fff;
+}
+.home-stat .lbl{font-size:10px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.4px;}
+.home-stat .val{font-size:13px;font-weight:800;margin-top:3px;}
+.home-cta{
+  width:100%;max-width:460px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 18px;border:none;border-radius:16px;
+  background:linear-gradient(135deg,#0ea5e9,#1d4ed8);color:#fff;font-size:15px;font-weight:800;
+  box-shadow:0 10px 24px rgba(14,165,233,.4);cursor:pointer;
+}
+.home-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:460px;width:100%;margin:0 auto;
+}
+.home-tile{
+  background:rgba(10,24,52,.56);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:12px 6px;
+  color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;
+  font-size:11px;font-weight:700;text-align:center;
+}
+.home-tile .ico{font-size:20px;}
+.home-footer{text-align:center;font-size:10px;color:rgba(255,255,255,.8);margin-top:12px;}
+
+/* ===== HEADER ===== */
+.app-header{
+  position:sticky;top:0;z-index:100;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:calc(8px + var(--safe-top)) 10px 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.hdr-left{display:flex;align-items:center;gap:7px;min-width:0;}
+.hdr-icon-btn{
+  background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  border-radius:10px;height:34px;min-width:34px;padding:0 8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:13px;font-weight:700;
+}
+.hdr-logo{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;}
+.hdr-brand{min-width:0;}
+.hdr-brand h1{
+  margin:0;font-size:14px;font-weight:900;color:var(--primary);letter-spacing:.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hdr-brand small{
+  display:block;font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:.4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hdr-right{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.lang-btn svg{width:15px;height:15px;}
+
+/* ===== MAIN & CARDS ===== */
+main{max-width:980px;margin:0 auto;padding:12px 12px calc(84px + var(--safe-bottom));}
+.view{display:none;}
+.view.active{display:block;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:13px;margin-bottom:12px;box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+.card-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 10px;font-size:14px;font-weight:800;color:var(--text);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.2px;
+}
+.badge-ok{background:rgba(22,199,132,.16);color:var(--ok);border:1px solid rgba(22,199,132,.35);}
+.badge-warn{background:rgba(245,158,11,.16);color:var(--warn);border:1px solid rgba(245,158,11,.35);}
+.badge-danger{background:rgba(239,68,68,.16);color:var(--danger);border:1px solid rgba(239,68,68,.35);}
+.badge-info{background:rgba(37,150,255,.16);color:var(--primary);border:1px solid rgba(37,150,255,.35);}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 13px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#042416;}
+.btn-warn{background:var(--warn);border-color:var(--warn);color:#261602;}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff;}
+.btn-sm{padding:6px 10px;font-size:11.5px;border-radius:8px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;}
+
+/* ===== GRID & FORMS ===== */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+@media(max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+.grid-2-always{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:9px;}
+.field label{font-size:11.5px;font-weight:700;color:var(--muted);}
+.field input,.field select,.field textarea{
+  width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:13px;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);}
+.check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:8px;font-size:12.5px;font-weight:600;}
+.check-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);}
+
+/* ===== VESSEL BANNER & TANKS ===== */
+.vessel-banner{
+  background:linear-gradient(135deg,#0f2a56,#123d7a);color:#fff;
+  border:1px solid rgba(56,189,248,.35);
+}
+.vessel-banner .muted{color:#bae6fd;font-size:11.5px;}
+.tank-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px;
+}
+.tank-bar-bg{height:8px;border-radius:999px;background:rgba(148,171,201,.22);overflow:hidden;margin:6px 0;}
+.tank-bar-fill{height:100%;border-radius:999px;transition:width .3s;}
+
+/* ===== ALERTS & PREVIEW ===== */
+.alert{
+  padding:9px 11px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:8px;
+  border-left:4px solid var(--primary);background:rgba(37,150,255,.12);
+}
+.alert-ok{border-left-color:var(--ok);background:rgba(22,199,132,.12);}
+.alert-warn{border-left-color:var(--warn);background:rgba(245,158,11,.14);}
+.alert-danger{border-left-color:var(--danger);background:rgba(239,68,68,.15);}
+
+.orb-preview{
+  background:#09111f;color:#e2f1ff;border:1px solid #2b4c7e;border-radius:10px;
+  padding:11px;font-family:"Courier New",Courier,monospace;font-size:12px;
+  white-space:pre-wrap;line-height:1.45;overflow-x:auto;
+}
+body.light .orb-preview{background:#f8fafc;color:#0f172a;border-color:#94a3b8;}
+
+/* ===== ORB OFFICIAL TABLE ===== */
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+table.orb-table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px;}
+table.orb-table th{
+  background:var(--surface2);color:var(--text);font-weight:800;text-align:left;
+  padding:8px 7px;border:1px solid var(--border);font-size:11px;text-transform:uppercase;
+}
+table.orb-table td{
+  padding:7px;border:1px solid var(--border);vertical-align:top;
+  font-family:"Courier New",Courier,monospace;font-size:11.5px;line-height:1.4;
+}
+tr.struck td{text-decoration:line-through;opacity:.62;color:var(--danger);}
+.master-sign-bar{
+  margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:var(--surface2);border:1px dashed var(--border);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;
+}
+
+/* ===== DIRECTIVE 2000/59/EU OFFICIAL PAPER FORM ===== */
+.eu-paper{
+  background:#ffffff;color:#000000;border:1px solid #999;border-radius:6px;
+  padding:18px 16px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;line-height:1.35;
+  overflow-x:auto;
+}
+.eu-paper input,.eu-paper textarea{
+  background:transparent;color:#000;border:none;border-bottom:1px solid #444;
+  font-family:inherit;font-size:12px;padding:1px 4px;outline:none;
+}
+.eu-paper input:focus{background:#eef6ff;border-bottom-color:#0e6bd6;}
+.eu-header{text-align:center;margin-bottom:12px;}
+.eu-title{
+  font-weight:700;font-size:13.5px;text-decoration:underline;text-transform:uppercase;letter-spacing:.2px;
+}
+.eu-port-input{
+  font-weight:700 !important;font-size:13.5px !important;text-transform:uppercase;
+  text-align:center;width:155px;border-bottom:2px solid #000 !important;
+}
+.eu-subtitle{font-size:11.5px;margin-top:3px;}
+.eu-list{margin:8px 0 12px;padding-left:20px;}
+.eu-list li{margin-bottom:4px;}
+.eu-inline{min-width:170px;width:52%;max-width:340px;}
+.eu-choice{
+  cursor:pointer;padding:0 3px;font-weight:700;border-radius:3px;
+}
+.eu-choice.struck{text-decoration:line-through;color:#666;font-weight:400;}
+.eu-choice.selected{background:#dbeafe;color:#000;}
+table.eu-table{
+  width:100%;border-collapse:collapse;margin:8px 0;min-width:580px;font-size:11.5px;color:#000;
+}
+table.eu-table th,table.eu-table td{
+  border:1px solid #000;padding:4px 5px;vertical-align:middle;text-align:center;
+}
+table.eu-table th{font-weight:700;background:#fff;}
+table.eu-table td.type-col{text-align:center;width:20%;}
+table.eu-table td.type-bold{font-weight:700;}
+table.eu-table td input{
+  width:100%;border:none !important;text-align:center;padding:2px;font-size:11.5px;color:#000;
+}
+.eu-footnotes{font-size:10.5px;margin:4px 0 8px 18px;}
+.eu-notes{font-size:11px;margin:8px 0;text-align:center;}
+.eu-confirm{font-size:11px;margin:10px 0 14px;}
+.eu-sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;margin-top:8px;}
+.sig-canvas-wrap{border:1px solid #666;background:#fafafa;border-radius:4px;position:relative;height:68px;margin-top:4px;}
+.sig-canvas-wrap canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;}
+
+/* ===== GUIDE SUBTABS ===== */
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;}
+.subtab{
+  white-space:nowrap;padding:7px 11px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;
+}
+.subtab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* ===== PHONE ICON MOCKUP ===== */
+.phone-mockup{
+  width:168px;background:#0a1220;border:3px solid #334155;border-radius:26px;
+  padding:14px 12px 12px;text-align:center;margin:0 auto 10px;
+  background-image:linear-gradient(180deg,#0047ab,#0099ff 65%,#0a1930);
+}
+.phone-icon-preview{
+  width:64px;height:64px;border-radius:16px;object-fit:cover;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);
+}
+.phone-icon-label{color:#fff;font-size:11px;font-weight:700;margin-top:4px;text-shadow:0 1px 4px rgba(0,0,0,.8);}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--surface);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(6,1fr);
+  padding:5px 2px calc(6px + var(--safe-bottom));
+}
+.nav-item{
+  background:none;border:none;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:10px;font-weight:700;cursor:pointer;padding:3px 2px;
+}
+.nav-item .ni{font-size:17px;line-height:1.1;}
+.nav-item.active{color:var(--primary);}
+
+/* ===== MODAL & TOAST ===== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:1200;background:rgba(4,10,24,.75);
+  display:none;align-items:center;justify-content:center;padding:14px;
+}
+.modal-backdrop.open{display:flex;}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  width:100%;max-width:540px;max-height:88vh;overflow-y:auto;padding:15px;
+}
+.toast{
+  position:fixed;bottom:calc(74px + var(--safe-bottom));left:50%;transform:translateX(-50%);
+  z-index:1500;background:#0f172a;color:#fff;border:1px solid #38bdf8;
+  padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;max-width:92vw;text-align:center;
+}
+.toast.show{display:block;}
+
+/* ===== ISOLATED A4 PRINT MODES ===== */
+@media print{
+  @page{size:A4 portrait;margin:10mm;}
+  body{background:#fff !important;color:#000 !important;}
+  #home-screen,.app-header,.bottom-nav,.no-print,.modal-backdrop,.toast{display:none !important;}
+  main{padding:0 !important;max-width:none !important;}
+  .view{display:none !important;}
+  .card{box-shadow:none !important;border:none !important;padding:0 !important;background:#fff !important;color:#000 !important;}
+
+  body.print-mode-orb #view-register{display:block !important;}
+  body.print-mode-orb #view-register table.orb-table{min-width:0;font-size:10.5px;}
+  body.print-mode-orb #view-register table.orb-table th,
+  body.print-mode-orb #view-register table.orb-table td{border:1px solid #000 !important;color:#000 !important;background:#fff !important;}
+
+  body.print-mode-decl #view-decl{display:block !important;}
+  body.print-mode-decl .eu-paper{border:none !important;padding:0 !important;}
+  body.print-mode-decl .eu-choice.selected{background:transparent !important;}
+
+  body.print-mode-ports #view-ports{display:block !important;}
+  body.print-mode-ports #view-ports table.orb-table{min-width:0;font-size:10.5px;}
+  body.print-mode-ports #view-ports table.orb-table th,
+  body.print-mode-ports #view-ports table.orb-table td{border:1px solid #000 !important;color:#000 !important;background:#fff !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== FULLSCREEN HOME SCREEN ===== -->
+<section id="home-screen">
+  <div class="home-topbar">
+    <button class="glass-pill" onclick="toggleLang()" title="Français / English">
+      <span>🌐</span><span class="lang-indicator">FR</span>
+    </button>
+    <div style="display:flex;gap:6px;">
+      <button class="glass-pill" onclick="document.getElementById('home-bg-input').click()">
+        <span>📷</span><span data-i18n="home_change_bg">Photo</span>
+      </button>
+      <input type="file" id="home-bg-input" accept="image/*" style="display:none" onchange="handleHomeBgUpload(event)">
+    </div>
+  </div>
+
+  <div class="home-hero">
+    <img id="home-app-icon" class="home-app-icon" src="./1000029008.jpg" alt="ORB Icon">
+    <h1 class="home-title">C/E A.GUERRACHE</h1>
+    <div class="home-sub" data-i18n="app_subtitle">ORB PART I — OIL RECORD BOOK</div>
+    <div class="home-vessel-badge" id="home-vessel-badge">🚢 MV TITTERI • CNAN MED SPA</div>
+
+    <div class="home-status-row">
+      <div class="home-stat">
+        <div class="lbl">OWS 15 PPM</div>
+        <div class="val" id="home-stat-ows">OK</div>
+      </div>
+      <div class="home-stat">
+        <div class="lbl" data-i18n="home_weekly">Hebdo 4.8</div>
+        <div class="val" id="home-stat-weekly">7j</div>
+      </div>
+      <div class="home-stat">
+        <div class="lbl" data-i18n="nav_register">Registre</div>
+        <div class="val" id="home-stat-entries">0</div>
+      </div>
+    </div>
+
+    <button class="home-cta" onclick="enterApp('dashboard')">
+      <span>⚡</span><span data-i18n="home_enter">Accéder au Tableau de bord</span>
+    </button>
+
+    <div class="home-grid">
+      <button class="home-tile" onclick="enterApp('dashboard')"><span class="ico">📊</span><span data-i18n="nav_dashboard">Tableau</span></button>
+      <button class="home-tile" onclick="enterApp('ops')"><span class="ico">✍️</span><span data-i18n="nav_ops">Opérations</span></button>
+      <button class="home-tile" onclick="enterApp('register')"><span class="ico">📖</span><span data-i18n="nav_register">Registre</span></button>
+      <button class="home-tile" onclick="enterApp('decl')"><span class="ico">📋</span><span data-i18n="nav_decl">Décharge</span></button>
+      <button class="home-tile" onclick="enterApp('ports')"><span class="ico">⚓</span><span data-i18n="ports_short">Ports</span></button>
+      <button class="home-tile" onclick="enterApp('guide')"><span class="ico">📚</span><span data-i18n="nav_guide">Guide 2021</span></button>
+    </div>
+  </div>
+
+  <div class="home-footer">MARPOL 73/78 Annex I Reg. 17 • MEPC.1/Circ.736/Rev.2 • Offline Android APK</div>
+</section>
+
+<!-- ===== MAIN HEADER ===== -->
+<header class="app-header">
+  <div class="hdr-left">
+    <button class="hdr-icon-btn" onclick="showHome()" title="Accueil">🏠</button>
+    <img id="hdr-app-icon" class="hdr-logo" src="./1000029008.jpg" alt="ORB">
+    <div class="hdr-brand">
+      <h1>C/E A.GUERRACHE</h1>
+      <small data-i18n="app_subtitle">ORB PART I — OIL RECORD BOOK</small>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <button class="hdr-icon-btn" onclick="switchView('ports')" title="Ports de décharge">⚓ <span style="font-size:11px;" data-i18n="ports_short">Ports</span></button>
+    <button class="hdr-icon-btn lang-btn" onclick="toggleLang()" title="FR / EN">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="lang-indicator">FR</span>
+    </button>
+    <button class="hdr-icon-btn" onclick="toggleTheme()" id="theme-btn" title="Thème">☀️</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 1. DASHBOARD ===== -->
+  <section id="view-dashboard" class="view active">
+    <div class="card vessel-banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <div style="font-size:17px;font-weight:900;" id="dash-vessel-name">MV TITTERI</div>
+          <div class="muted" id="dash-vessel-meta">CNAN MED SPA • IMO: 9418802 • Call Sign: 7TXX • GT: 11200</div>
+          <div class="muted" id="dash-vessel-cert" style="margin-top:3px;">IOPP: ALG-IOPP-2026 • C/E: A. GUERRACHE</div>
+        </div>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);" onclick="openQuickShipModal()">✏️ <span data-i18n="btn_edit">Modifier</span></button>
+      </div>
+    </div>
+
+    <!-- OWS Status Banner -->
+    <div id="dash-ows-banner" class="card"></div>
+
+    <!-- Weekly 4.8 + Quick Actions -->
+    <div class="grid-2">
+      <div class="card" id="dash-weekly-card"></div>
+      <div class="card" id="dash-ports-card"></div>
+    </div>
+
+    <!-- Tanks IOPP 3.1 -->
+    <div class="card">
+      <div class="card-title">
+        <span>🛢️ <span data-i18n="dash_sludge_title">Caisses Boues / Résidus (IOPP Sec. 3.1)</span></span>
+        <button class="btn btn-sm btn-primary" onclick="openOpPreset('4.8')">+ 4.8 <span data-i18n="dash_weekly_btn">Hebdo</span></button>
+      </div>
+      <div id="dash-sludge-grid" class="grid-2"></div>
+    </div>
+
+    <!-- Tanks IOPP 3.3 -->
+    <div class="card">
+      <div class="card-title">
+        <span>💧 <span data-i18n="dash_bilge_title">Caisses Eaux de Cale (IOPP Sec. 3.3)</span></span>
+        <button class="btn btn-sm" onclick="openOpPreset('4.4')">+ 4.4 OWS</button>
+      </div>
+      <div id="dash-bilge-grid" class="grid-2"></div>
+    </div>
+
+    <!-- Bunkers / Slop -->
+    <div class="card">
+      <div class="card-title">
+        <span>⛽ <span data-i18n="dash_bunker_title">Soutes FO / LO & Slop Tanks</span></span>
+        <button class="btn btn-sm" onclick="openOpPreset('4.1')">+ 4.1 Bunker</button>
+      </div>
+      <div id="dash-other-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- ===== 2. OPERATIONS WIZARD ===== -->
+  <section id="view-ops" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>✍️ <span data-i18n="ops_title">Nouvelle Opération ORB Part I</span></span>
+        <span class="badge badge-info">MEPC.1/Circ.736/Rev.2</span>
+      </div>
+
+      <div class="field">
+        <label data-i18n="ops_select_type">Type d'opération (Guide 2021 — Exemples 4.1 à 4.21 & Codes A-I)</label>
+        <select id="op-type" onchange="renderOpForm()"></select>
+      </div>
+
+      <div id="op-guidance" class="alert" style="display:none;"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="ops_date">Date de l'opération (Heure locale navire)</label>
+          <input type="date" id="op-date" oninput="updateOpPreview()">
+        </div>
+        <div class="field">
+          <label data-i18n="ops_officer">Officier responsable (Nom & Grade)</label>
+          <input type="text" id="op-officer" oninput="updateOpPreview()">
+        </div>
+      </div>
+
+      <div id="op-dynamic-fields"></div>
+      <div id="op-checks"></div>
+
+      <div class="field" style="margin-top:8px;">
+        <label data-i18n="ops_preview_lbl">Aperçu officiel MARPOL (ANGLAIS MAJUSCULES — dd-MMM-yyyy)</label>
+        <div id="op-preview" class="orb-preview"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-primary" onclick="saveOperation()">💾 <span data-i18n="ops_save_btn">Enregistrer dans le Registre ORB</span></button>
+        <button class="btn" onclick="copyOpPreview()">📋 <span data-i18n="btn_copy">Copier</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. OFFICIAL REGISTER ===== -->
+  <section id="view-register" class="view">
+    <div class="card no-print">
+      <div class="card-title">
+        <span>📖 <span data-i18n="reg_title">Registre Officiel ORB Part I</span></span>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-primary" onclick="printSection('orb')">🖨️ <span data-i18n="btn_print_a4">PDF / A4</span></button>
+          <button class="btn btn-sm" onclick="exportRegisterCSV()">📥 CSV</button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label data-i18n="reg_filter_code">Filtrer par Code</label>
+          <select id="reg-filter-code" onchange="regPage=1;renderRegister()">
+            <option value="">ALL (A–I)</option>
+            <option value="A">A — Ballasting/Cleaning FO</option>
+            <option value="B">B — Dirty Ballast Discharge</option>
+            <option value="C">C — Sludge (11 / 12)</option>
+            <option value="D">D — Bilge Water (13–15)</option>
+            <option value="E">E — Automatic Bilge (16–18)</option>
+            <option value="F">F — OWS Condition (19–21)</option>
+            <option value="G">G — Accidental Discharge</option>
+            <option value="H">H — Bunkering FO/LO (26)</option>
+            <option value="I">I — Additional / Remarks</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="reg_search">Rechercher</label>
+          <input type="text" id="reg-search" placeholder="SLUDGE, BV12, PORT..." oninput="regPage=1;renderRegister()">
+        </div>
+        <div class="field">
+          <label data-i18n="reg_page_lbl">Pagination</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-sm" onclick="changeRegPage(-1)">◀</button>
+            <span id="reg-page-info" style="font-size:12px;font-weight:800;flex:1;text-align:center;">Page 1/1</span>
+            <button class="btn btn-sm" onclick="changeRegPage(1)">▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="reg-print-header" style="margin-bottom:10px;border-bottom:2px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;">
+        <div><strong>OIL RECORD BOOK — PART I (MACHINERY SPACE OPERATIONS)</strong><br><span id="reg-ship-line"></span></div>
+        <div style="text-align:right;"><strong id="reg-page-badge">PAGE 1</strong><br><span style="font-size:11px;color:var(--muted);">MARPOL 73/78 Annex I, Reg. 17</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="orb-table">
+          <thead>
+            <tr>
+              <th style="width:13%;">Date</th>
+              <th style="width:7%;">Code</th>
+              <th style="width:9%;">Item No.</th>
+              <th>Record of operations / signature of officer in charge</th>
+              <th class="no-print" style="width:10%;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="reg-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="master-sign-bar" id="reg-master-bar"></div>
+    </div>
+  </section>
+
+  <!-- ===== 4. WASTE DECLARATION (DIRECTIVE 2000/59/EU) ===== -->
+  <section id="view-decl" class="view">
+    <div class="card no-print">
+      <div class="card-title">
+        <span>📋 <span data-i18n="decl_title">Déclaration Décharge (Directive 2000/59/EU)</span></span>
+        <span class="badge badge-info">Article 6</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" onclick="syncDeclFromORB()">🔄 <span data-i18n="decl_sync_orb">Synchroniser ORB & Navire</span></button>
+        <button class="btn btn-sm" onclick="syncDeclFromPorts()">⚓ <span data-i18n="decl_sync_ports">Importer depuis Ports</span></button>
+        <button class="btn btn-sm btn-ok" onclick="saveDeclRecord()">💾 <span data-i18n="btn_save">Sauvegarder</span></button>
+        <button class="btn btn-sm btn-warn" onclick="printSection('decl')">🖨️ <span data-i18n="btn_print_a4">Imprimer / PDF A4</span></button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:10px;">
+      <div class="eu-paper" id="eu-form-paper">
+        <div class="eu-header">
+          <div class="eu-title">
+            INFORMATION TO BE NOTIFIED BEFORE ENTRY INTO THE PORT OF
+            <input type="text" id="eu-port-dest" class="eu-port-input" value="GIBRALTAR" oninput="saveDeclDraft()">
+          </div>
+          <div class="eu-subtitle">(Port of destination as referred to in Article 6 of Directive 2000/59/EU)</div>
+        </div>
+
+        <ol class="eu-list">
+          <li><strong>Vessel's name, call sign and IMO ID number:</strong> <input type="text" id="eu-f1" class="eu-inline" oninput="saveDeclDraft()"></li>
+          <li><strong>Flag State:</strong> <input type="text" id="eu-f2" class="eu-inline" oninput="saveDeclDraft()"></li>
+          <li><strong>Estimated time of arrival (ETA):</strong> <input type="text" id="eu-f3" class="eu-inline" placeholder="DD-MMM-YYYY HH:MM" oninput="saveDeclDraft()"></li>
+          <li><strong>Estimated time of departure (ETD):</strong> <input type="text" id="eu-f4" class="eu-inline" placeholder="DD-MMM-YYYY HH:MM" oninput="saveDeclDraft()"></li>
+          <li><strong>Previous port of call:</strong> <input type="text" id="eu-f5" class="eu-inline" oninput="saveDeclDraft()"></li>
+          <li><strong>Next port of call:</strong> <input type="text" id="eu-f6" class="eu-inline" oninput="saveDeclDraft()"></li>
+          <li><strong>Last port and date when ship – generated waste was delivered:</strong> <input type="text" id="eu-f7" class="eu-inline" oninput="saveDeclDraft()"></li>
+          <li>
+            <strong>Are you Delivering</strong>
+            <span id="eu-opt-all" class="eu-choice" onclick="setEuDeliveryChoice('all')">all*</span> /
+            <span id="eu-opt-some" class="eu-choice selected" onclick="setEuDeliveryChoice('some')">some*</span> /
+            <span id="eu-opt-none" class="eu-choice" onclick="setEuDeliveryChoice('none')">none*</span>
+            <strong>of your waste into port reception facilities?</strong>
+          </li>
+          <li><strong>Type and amount of waste and residues to be delivered and / or remaining on board, and percentage of maximum storage capacity:</strong></li>
+        </ol>
+
+        <table class="eu-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Waste to be delivered m3</th>
+              <th>Maximum dedicated storage capacity M3</th>
+              <th>Amount of waste retained on board M3</th>
+              <th>Port at which remaining waste will be delivered M3</th>
+              <th>Estimated amount of waste to be generated between notification and next port M3</th>
+            </tr>
+          </thead>
+          <tbody id="eu-table-body"></tbody>
+        </table>
+
+        <div class="eu-footnotes">
+          <div>*Delete as appropriate</div>
+          <div>+Specify but may estimates</div>
+        </div>
+
+        <div class="eu-notes">
+          <div>Notes: (1). This information may be used for port state control and other inspection purposes</div>
+          <div>(2). This form is to be completed unless the ship is covered by an exemption.</div>
+        </div>
+
+        <div class="eu-confirm">
+          I confirm that the above details are accurate and correct and there is sufficient dedicated onboard capacity to store all waste generated between notification and the next port at which waste will be delivered.
+        </div>
+
+        <div class="eu-sig-grid">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Signature:</strong>
+              <span class="no-print" style="font-size:10px;">
+                <button type="button" onclick="toggleSigMode()" style="font-size:10px;padding:1px 6px;cursor:pointer;">✍️ Mode</button>
+                <button type="button" onclick="clearSigCanvas()" style="font-size:10px;padding:1px 6px;cursor:pointer;">✕</button>
+              </span>
+            </div>
+            <div id="eu-sig-canvas-box" class="sig-canvas-wrap">
+              <canvas id="eu-sig-canvas" width="320" height="68"></canvas>
+            </div>
+            <input type="text" id="eu-sig-text" style="display:none;width:100%;margin-top:8px;" placeholder="Signature..." oninput="saveDeclDraft()">
+          </div>
+          <div>
+            <strong>Date:</strong>
+            <input type="text" id="eu-sig-date" style="width:100%;margin-top:6px;" oninput="saveDeclDraft()">
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <strong>Name (BLOCKS):</strong>
+          <input type="text" id="eu-sig-name" style="width:65%;text-transform:uppercase;margin-left:6px;" oninput="saveDeclDraft()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-title"><span>🗂️ <span data-i18n="decl_history">Déclarations enregistrées</span></span></div>
+      <div id="decl-history-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. DISCHARGE PORTS TRACKER ===== -->
+  <section id="view-ports" class="view">
+    <div class="card no-print">
+      <div class="card-title">
+        <span>⚓ <span data-i18n="ports_title">Suivi des Ports de Décharge (Dernier & Prochain)</span></span>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-primary" onclick="printSection('ports')">🖨️ <span data-i18n="btn_print_a4">PDF / A4</span></button>
+          <button class="btn btn-sm" onclick="exportPortsCSV()">📥 CSV</button>
+        </div>
+      </div>
+      <div id="ports-kpis" class="grid-3"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Last Port -->
+      <div class="card">
+        <div class="card-title">
+          <span>✅ <span data-i18n="ports_last_title">Dernier Port de Décharge</span></span>
+          <button class="btn btn-sm no-print" onclick="importLastPortFromORB()">📥 ORB (4.6/4.14)</button>
+        </div>
+        <div class="grid-2-always">
+          <div class="field"><label data-i18n="ports_port">Port</label><input type="text" id="lp-port" placeholder="ROTTERDAM / ALGIERS"></div>
+          <div class="field"><label data-i18n="ports_date">Date</label><input type="date" id="lp-date"></div>
+        </div>
+        <div class="grid-2-always">
+          <div class="field"><label data-i18n="ports_time">Heure</label><input type="time" id="lp-time" value="10:00"></div>
+          <div class="field"><label data-i18n="ports_receipt">N° Reçu / Certificat</label><input type="text" id="lp-receipt" placeholder="REC-2026-01"></div>
+        </div>
+        <div class="field"><label data-i18n="ports_facility">Installation / Barge / Camion</label><input type="text" id="lp-facility" placeholder="PORT RECEPTION FACILITY / BARGE"></div>
+        <div class="grid-2-always">
+          <div class="field"><label>Sludge (m³)</label><input type="number" step="0.1" id="lp-sludge" value="0" oninput="calcPortTotals()"></div>
+          <div class="field"><label>Bilge Water (m³)</label><input type="number" step="0.1" id="lp-bilge" value="0" oninput="calcPortTotals()"></div>
+        </div>
+        <div class="grid-2-always">
+          <div class="field"><label data-i18n="ports_other_oil">Autres huiles (m³)</label><input type="number" step="0.1" id="lp-other" value="0" oninput="calcPortTotals()"></div>
+          <div class="field"><label>Garbage (m³)</label><input type="number" step="0.1" id="lp-garbage" value="0" oninput="calcPortTotals()"></div>
+        </div>
+        <div class="alert alert-ok" id="lp-total-box">Total déchargé : 0.0 m³</div>
+        <div class="btn-row no-print">
+          <button class="btn btn-primary btn-sm" onclick="savePortsData('last')">💾 <span data-i18n="btn_save">Sauvegarder</span></button>
+          <button class="btn btn-sm" onclick="pushPortsToDecl()">📋 → 2000/59/EU</button>
+        </div>
+      </div>
+
+      <!-- Next Port -->
+      <div class="card">
+        <div class="card-title">
+          <span>🗓️ <span data-i18n="ports_next_title">Prochain Port de Décharge Prévu</span></span>
+          <span class="badge badge-warn" id="np-countdown">—</span>
+        </div>
+        <div class="grid-2-always">
+          <div class="field"><label data-i18n="ports_port">Port prévu</label><input type="text" id="np-port" placeholder="GIBRALTAR / MARSEILLE"></div>
+          <div class="field"><label data-i18n="ports_eta_date">Date ETA</label><input type="date" id="np-date" onchange="updateNextCountdown()"></div>
+        </div>
+        <div class="grid-2-always">
+          <div class="field"><label data-i18n="ports_time">Heure ETA</label><input type="time" id="np-time" value="08:00"></div>
+          <div class="field"><label data-i18n="ports_facility">Agent / Installation</label><input type="text" id="np-facility" placeholder="PORT RECEPTION FACILITY"></div>
+        </div>
+        <div class="alert" id="np-live-rob" style="font-size:11.5px;"></div>
+        <div class="grid-2-always">
+          <div class="field"><label>Sludge prévu (m³)</label><input type="number" step="0.1" id="np-sludge" value="0" oninput="calcPortTotals()"></div>
+          <div class="field"><label>Bilge prévu (m³)</label><input type="number" step="0.1" id="np-bilge" value="0" oninput="calcPortTotals()"></div>
+        </div>
+        <div class="grid-2-always">
+          <div class="field"><label data-i18n="ports_other_oil">Autres huiles (m³)</label><input type="number" step="0.1" id="np-other" value="0" oninput="calcPortTotals()"></div>
+          <div class="field"><label>Garbage (m³)</label><input type="number" step="0.1" id="np-garbage" value="0" oninput="calcPortTotals()"></div>
+        </div>
+        <div class="alert alert-warn" id="np-total-box">Total prévu : 0.0 m³</div>
+        <div class="btn-row no-print">
+          <button class="btn btn-primary btn-sm" onclick="savePortsData('next')">💾 <span data-i18n="btn_save">Sauvegarder</span></button>
+          <button class="btn btn-ok btn-sm" onclick="completeNextPort()">✅ <span data-i18n="ports_validate_btn">Valider → Dernier Port</span></button>
+          <button class="btn btn-sm" onclick="pushPortsToDecl()">📋 → 2000/59/EU</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📜 <span data-i18n="ports_history_title">Historique des Décharges Portuaires</span></span></div>
+      <div class="table-wrap">
+        <table class="orb-table">
+          <thead>
+            <tr>
+              <th>Date</th><th>Port</th><th>Facility / Receipt</th><th>Sludge m³</th><th>Bilge m³</th><th>Other/Garb m³</th><th>Total m³</th>
+            </tr>
+          </thead>
+          <tbody id="ports-history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. GUIDE 2021 ===== -->
+  <section id="view-guide" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>📚 <span data-i18n="guide_title">Guide de Référence ORB Part I (Ed. 2021)</span></span>
+        <span class="badge badge-info">MARPOL Annex I</span>
+      </div>
+      <div class="subtabs">
+        <button class="subtab active" onclick="selectGuideTab('sec2',this)" data-i18n="guide_t2">Sec. 2 : Règles & Resp.</button>
+        <button class="subtab" onclick="selectGuideTab('sec3',this)" data-i18n="guide_t3">Sec. 3 : Codes A–I</button>
+        <button class="subtab" onclick="selectGuideTab('sec4',this)" data-i18n="guide_t4">Sec. 4 : Exemples 4.1–4.21</button>
+        <button class="subtab" onclick="selectGuideTab('sec5',this)" data-i18n="guide_t5">Sec. 5 : 10 Clarifications</button>
+      </div>
+      <div id="guide-content"></div>
+    </div>
+  </section>
+
+  <!-- ===== 7. SHIP & APK SETTINGS ===== -->
+  <section id="view-ship" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>🚢 <span data-i18n="ship_title">Informations du Navire & Paramètres IOPP</span></span>
+        <button class="btn btn-sm btn-primary" onclick="saveShipForm()">💾 <span data-i18n="btn_save">Sauvegarder</span></button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label data-i18n="ship_name">Nom du Navire</label><input type="text" id="cfg-name"></div>
+        <div class="field"><label data-i18n="ship_company">Compagnie / Armateur</label><input type="text" id="cfg-company"></div>
+        <div class="field"><label>IMO Number</label><input type="text" id="cfg-imo"></div>
+        <div class="field"><label data-i18n="ship_callsign">Indicatif d'appel (Call Sign)</label><input type="text" id="cfg-callsign"></div>
+        <div class="field"><label data-i18n="ship_flag">Pavillon (Flag State)</label><input type="text" id="cfg-flag"></div>
+        <div class="field"><label data-i18n="ship_port_reg">Port d'immatriculation</label><input type="text" id="cfg-portreg"></div>
+        <div class="field"><label data-i18n="ship_type">Type de navire</label><input type="text" id="cfg-type"></div>
+        <div class="field"><label data-i18n="ship_gt">Jauge Brute (GT)</label><input type="number" id="cfg-gt"></div>
+        <div class="field"><label data-i18n="ship_iopp">N° Certificat IOPP</label><input type="text" id="cfg-iopp"></div>
+        <div class="field"><label data-i18n="ship_iopp_exp">Expiration IOPP</label><input type="date" id="cfg-iopp-exp"></div>
+        <div class="field"><label data-i18n="ship_officer">Officier responsable par défaut</label><input type="text" id="cfg-officer"></div>
+        <div class="field"><label data-i18n="ship_master">Nom du Capitaine (Master)</label><input type="text" id="cfg-master"></div>
+        <div class="field"><label data-i18n="ship_tz">Fuseau horaire navire</label><input type="text" id="cfg-tz" placeholder="UTC+1 (LOCAL)"></div>
+        <div class="field"><label data-i18n="ship_valve">N° Vanne Overboard OWS 15 ppm</label><input type="text" id="cfg-valve"></div>
+        <div class="field"><label data-i18n="ship_ows_cap">Débit max OWS 15 ppm (m³/h)</label><input type="number" step="0.1" id="cfg-ows-cap"></div>
+        <div class="field"><label data-i18n="ship_inc_cap">Débit max Incinérateur (m³/h)</label><input type="number" step="0.01" id="cfg-inc-cap"></div>
+        <div class="field"><label data-i18n="ship_lines_page">Lignes par page Registre</label>
+          <select id="cfg-lines-page"><option value="15">15</option><option value="20">20</option><option value="25">25</option></select>
+        </div>
+      </div>
+      <label class="check-row"><input type="checkbox" id="cfg-iopp-321"> <span data-i18n="ship_321">IOPP Suppl. 3.2.1 — Incinération des boues autorisée</span></label>
+      <label class="check-row"><input type="checkbox" id="cfg-iopp-323"> <span data-i18n="ship_323">IOPP Suppl. 3.2.3 — Transfert vers Slop Tank autorisé</span></label>
+      <label class="check-row"><input type="checkbox" id="cfg-ows-waived"> <span data-i18n="ship_waived">Dispense OWS 15 ppm (Rejet à terre uniquement)</span></label>
+      <button class="btn btn-primary" onclick="saveShipForm()">💾 <span data-i18n="ship_save_all">Enregistrer les paramètres du navire</span></button>
+    </div>
+
+    <!-- Tank Manager -->
+    <div class="card">
+      <div class="card-title">
+        <span>🛢️ <span data-i18n="tanks_title">Gestion des Caisses (IOPP 3.1 / 3.3 / Soutes)</span></span>
+        <button class="btn btn-sm btn-primary" onclick="openTankModal()">+ <span data-i18n="tanks_add">Ajouter Caisse</span></button>
+      </div>
+      <div id="cfg-tanks-list"></div>
+    </div>
+
+    <!-- App Icon & Home Screen Preview -->
+    <div class="card">
+      <div class="card-title"><span>📱 <span data-i18n="icon_title">Icône Android & Écran d'accueil</span></span></div>
+      <div class="phone-mockup">
+        <img id="phone-icon-preview" class="phone-icon-preview" src="./1000029008.jpg" alt="Icon">
+        <div class="phone-icon-label">ORB Part I</div>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn btn-sm btn-primary" onclick="document.getElementById('app-icon-input').click()">🖼️ <span data-i18n="icon_import">Importer icône</span></button>
+        <input type="file" id="app-icon-input" accept="image/*" style="display:none" onchange="handleAppIconUpload(event)">
+        <button class="btn btn-sm" onclick="downloadIcon1024()">⬇️ icon.png (1024×1024)</button>
+        <button class="btn btn-sm" onclick="resetVisualAssets()">↺ <span data-i18n="btn_reset">Réinitialiser</span></button>
+      </div>
+    </div>
+
+    <!-- Backup & Restore -->
+    <div class="card">
+      <div class="card-title"><span>💾 <span data-i18n="backup_title">Sauvegarde & Restauration Hors-Ligne</span></span></div>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" onclick="downloadBackupJSON()">⬇️ <span data-i18n="backup_dl">Télécharger JSON</span></button>
+        <button class="btn btn-sm" onclick="document.getElementById('backup-file-input').click()">⬆️ <span data-i18n="backup_ul">Importer JSON</span></button>
+        <input type="file" id="backup-file-input" accept=".json" style="display:none" onchange="importBackupJSON(event)">
+        <button class="btn btn-sm btn-warn" onclick="openJsonTextModal()">📋 <span data-i18n="backup_webview">Copier / Coller JSON (Android)</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== BOTTOM NAVIGATION (6 TABS) ===== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')"><span class="ni">📊</span><span data-i18n="nav_dashboard">Tableau</span></button>
+  <button class="nav-item" data-view="ops" onclick="switchView('ops')"><span class="ni">✍️</span><span data-i18n="nav_ops">Opérations</span></button>
+  <button class="nav-item" data-view="register" onclick="switchView('register')"><span class="ni">📖</span><span data-i18n="nav_register">Registre</span></button>
+  <button class="nav-item" data-view="decl" onclick="switchView('decl')"><span class="ni">📋</span><span data-i18n="nav_decl">Décharge</span></button>
+  <button class="nav-item" data-view="guide" onclick="switchView('guide')"><span class="ni">📚</span><span data-i18n="nav_guide">Guide</span></button>
+  <button class="nav-item" data-view="ship" onclick="switchView('ship')"><span class="ni">🚢</span><span data-i18n="nav_ship">Navire</span></button>
+</nav>
+
+<!-- ===== MODALS ===== -->
+<div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-content"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "orb_part1_ce_guerrache_v1";
+const KEY_LANG = "orb_part1_lang";
+const KEY_THEME = "orb_part1_theme";
+const KEY_HOME_BG = "orb_part1_home_bg";
+const KEY_APP_ICON = "orb_part1_app_icon";
+
+const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+
+const EU_ROWS = [
+  { key:"hdr1", label:"1. Waste oils", bold:true, isHeader:true },
+  { key:"sludge", label:"Sludge", bold:false },
+  { key:"bilge", label:"Bilge water", bold:false },
+  { key:"other_oil", label:"Others\n(specify)", bold:false },
+  { key:"hdr2", label:"2. Garbage", bold:true, isHeader:true },
+  { key:"food", label:"Food waste", bold:false },
+  { key:"plastic", label:"Plastic", bold:false },
+  { key:"other_garb", label:"Other", bold:false },
+  { key:"cargo_waste", label:"Cargo associated\nwaste +", bold:true },
+  { key:"cargo_res", label:"Cargo residues +", bold:true }
+];
+
+const I18N = {
+  fr: {
+    app_subtitle:"ORB PART I — OIL RECORD BOOK",
+    home_change_bg:"Photo", home_weekly:"Hebdo 4.8", home_enter:"Accéder au Tableau de bord",
+    nav_dashboard:"Tableau", nav_ops:"Opérations", nav_register:"Registre",
+    nav_decl:"Décharge", nav_guide:"Guide", nav_ship:"Navire", ports_short:"Ports",
+    btn_edit:"Modifier", btn_save:"Sauvegarder", btn_copy:"Copier", btn_reset:"Réinitialiser", btn_print_a4:"PDF / A4",
+    dash_sludge_title:"Caisses Boues / Résidus (IOPP Sec. 3.1)", dash_weekly_btn:"Hebdo",
+    dash_bilge_title:"Caisses Eaux de Cale (IOPP Sec. 3.3)",
+    dash_bunker_title:"Soutes FO / LO & Slop Tanks",
+    ops_title:"Nouvelle Opération ORB Part I",
+    ops_select_type:"Type d'opération (Guide 2021 — Exemples 4.1 à 4.21 & Codes A-I)",
+    ops_date:"Date de l'opération (Heure locale navire)",
+    ops_officer:"Officier responsable (Nom & Grade)",
+    ops_preview_lbl:"Aperçu officiel MARPOL (ANGLAIS MAJUSCULES — dd-MMM-yyyy)",
+    ops_save_btn:"Enregistrer dans le Registre ORB",
+    reg_title:"Registre Officiel ORB Part I", reg_filter_code:"Filtrer par Code",
+    reg_search:"Rechercher", reg_page_lbl:"Pagination",
+    decl_title:"Déclaration Décharge (Directive 2000/59/EU)",
+    decl_sync_orb:"Synchroniser ORB & Navire", decl_sync_ports:"Importer depuis Ports",
+    decl_history:"Déclarations enregistrées",
+    ports_title:"Suivi des Ports de Décharge (Dernier & Prochain)",
+    ports_last_title:"Dernier Port de Décharge", ports_next_title:"Prochain Port de Décharge Prévu",
+    ports_port:"Port", ports_date:"Date", ports_eta_date:"Date ETA", ports_time:"Heure",
+    ports_receipt:"N° Reçu / Certificat", ports_facility:"Installation / Barge / Camion",
+    ports_other_oil:"Autres huiles (m³)", ports_validate_btn:"Valider → Dernier Port",
+    ports_history_title:"Historique des Décharges Portuaires",
+    guide_title:"Guide de Référence ORB Part I (Ed. 2021)",
+    guide_t2:"Sec. 2 : Règles & Resp.", guide_t3:"Sec. 3 : Codes A–I",
+    guide_t4:"Sec. 4 : Exemples 4.1–4.21", guide_t5:"Sec. 5 : 10 Clarifications",
+    ship_title:"Informations du Navire & Paramètres IOPP",
+    ship_name:"Nom du Navire", ship_company:"Compagnie / Armateur", ship_callsign:"Indicatif d'appel (Call Sign)",
+    ship_flag:"Pavillon (Flag State)", ship_port_reg:"Port d'immatriculation", ship_type:"Type de navire",
+    ship_gt:"Jauge Brute (GT)", ship_iopp:"N° Certificat IOPP", ship_iopp_exp:"Expiration IOPP",
+    ship_officer:"Officier responsable par défaut", ship_master:"Nom du Capitaine (Master)",
+    ship_tz:"Fuseau horaire navire", ship_valve:"N° Vanne Overboard OWS 15 ppm",
+    ship_ows_cap:"Débit max OWS 15 ppm (m³/h)", ship_inc_cap:"Débit max Incinérateur (m³/h)",
+    ship_lines_page:"Lignes par page Registre",
+    ship_321:"IOPP Suppl. 3.2.1 — Incinération des boues autorisée",
+    ship_323:"IOPP Suppl. 3.2.3 — Transfert vers Slop Tank autorisé",
+    ship_waived:"Dispense OWS 15 ppm (Rejet à terre uniquement)",
+    ship_save_all:"Enregistrer les paramètres du navire",
+    tanks_title:"Gestion des Caisses (IOPP 3.1 / 3.3 / Soutes)", tanks_add:"Ajouter Caisse",
+    icon_title:"Icône Android & Écran d'accueil", icon_import:"Importer icône",
+    backup_title:"Sauvegarde & Restauration Hors-Ligne", backup_dl:"Télécharger JSON",
+    backup_ul:"Importer JSON", backup_webview:"Copier / Coller JSON (Android)"
+  },
+  en: {
+    app_subtitle:"ORB PART I — OIL RECORD BOOK",
+    home_change_bg:"Photo", home_weekly:"Weekly 4.8", home_enter:"Open Dashboard",
+    nav_dashboard:"Dashboard", nav_ops:"Operations", nav_register:"Register",
+    nav_decl:"Waste Decl.", nav_guide:"Guide", nav_ship:"Vessel", ports_short:"Ports",
+    btn_edit:"Edit", btn_save:"Save", btn_copy:"Copy", btn_reset:"Reset", btn_print_a4:"PDF / A4",
+    dash_sludge_title:"Oil Residue / Sludge Tanks (IOPP Sec. 3.1)", dash_weekly_btn:"Weekly",
+    dash_bilge_title:"Oily Bilge Water Holding Tanks (IOPP Sec. 3.3)",
+    dash_bunker_title:"FO / LO Bunkers & Slop Tanks",
+    ops_title:"New ORB Part I Entry",
+    ops_select_type:"Operation Type (2021 Guide — Examples 4.1 to 4.21 & Codes A-I)",
+    ops_date:"Operation Date (Ship's Local Time)",
+    ops_officer:"Officer in Charge (Name & Rank)",
+    ops_preview_lbl:"Official MARPOL Preview (ENGLISH CAPITALS — dd-MMM-yyyy)",
+    ops_save_btn:"Record in ORB Register",
+    reg_title:"Official ORB Part I Register", reg_filter_code:"Filter by Code",
+    reg_search:"Search", reg_page_lbl:"Pagination",
+    decl_title:"Waste Discharge Notification (Directive 2000/59/EU)",
+    decl_sync_orb:"Sync ORB & Vessel", decl_sync_ports:"Import from Ports",
+    decl_history:"Saved Declarations",
+    ports_title:"Discharge Ports Tracker (Last & Next)",
+    ports_last_title:"Last Discharge Port", ports_next_title:"Next Planned Discharge Port",
+    ports_port:"Port", ports_date:"Date", ports_eta_date:"ETA Date", ports_time:"Time",
+    ports_receipt:"Receipt / Certificate No.", ports_facility:"Reception Facility / Barge / Truck",
+    ports_other_oil:"Other Oils (m³)", ports_validate_btn:"Confirm → Last Port",
+    ports_history_title:"Port Discharge History",
+    guide_title:"ORB Part I Reference Guide (2021 Ed.)",
+    guide_t2:"Sec. 2: Rules & Resp.", guide_t3:"Sec. 3: Codes A–I",
+    guide_t4:"Sec. 4: Examples 4.1–4.21", guide_t5:"Sec. 5: 10 Clarifications",
+    ship_title:"Vessel Particulars & IOPP Settings",
+    ship_name:"Vessel Name", ship_company:"Company / Manager", ship_callsign:"Call Sign",
+    ship_flag:"Flag State", ship_port_reg:"Port of Registry", ship_type:"Vessel Type",
+    ship_gt:"Gross Tonnage (GT)", ship_iopp:"IOPP Certificate No.", ship_iopp_exp:"IOPP Expiry",
+    ship_officer:"Default Officer in Charge", ship_master:"Master Name",
+    ship_tz:"Ship Local Timezone", ship_valve:"15 ppm OWS Overboard Valve No.",
+    ship_ows_cap:"15 ppm OWS Max Capacity (m³/h)", ship_inc_cap:"Incinerator Max Capacity (m³/h)",
+    ship_lines_page:"Register Entries per Page",
+    ship_321:"IOPP Suppl. 3.2.1 — Sludge Incineration Permitted",
+    ship_323:"IOPP Suppl. 3.2.3 — Transfer to Slop Tank Permitted",
+    ship_waived:"15 ppm OWS Waived (Shore Discharge Only)",
+    ship_save_all:"Save Vessel Settings",
+    tanks_title:"Tank Configuration (IOPP 3.1 / 3.3 / Bunkers)", tanks_add:"Add Tank",
+    icon_title:"Android App Icon & Home Screen", icon_import:"Import Icon",
+    backup_title:"Offline Backup & Restore", backup_dl:"Download JSON",
+    backup_ul:"Import JSON", backup_webview:"Copy / Paste JSON (Android)"
+  }
+};
+
+function defaultState(){
+  const today = new Date().toISOString().slice(0,10);
+  return {
+    ship: {
+      name: "MV TITTERI",
+      company: "CNAN MED SPA",
+      imo: "9418802",
+      callSign: "7TXX",
+      flag: "ALGERIA",
+      portRegistry: "ALGIERS",
+      type: "GENERAL CARGO",
+      gt: 11200,
+      ioppNo: "ALG-IOPP-2026",
+      ioppExp: "2028-12-31",
+      officer: "A. GUERRACHE, C/E",
+      master: "CAPT. MASTER",
+      timezone: "UTC+1 (LOCAL)",
+      owsValve: "BV12",
+      owsCap: 5.0,
+      incCap: 0.12,
+      iopp321: true,
+      iopp323: false,
+      owsWaived: false,
+      linesPerPage: 15
+    },
+    owsStatus: {
+      operational: true,
+      failDate: "",
+      failTime: "",
+      failReason: "",
+      sealed: false,
+      sealNo: "",
+      valveNo: "BV12"
+    },
+    tanks: [
+      { id:"sl1", group:"sludge", name:"SLUDGE TANK", frame:"FR:29-40", cap:20.0, rob:4.5, unit:"M³" },
+      { id:"sl2", group:"sludge", name:"WASTE OIL TANK", frame:"FR:21-23", cap:35.0, rob:6.2, unit:"M³" },
+      { id:"sl3", group:"sludge", name:"INCINERATOR W.O. SETTLING TANK", frame:"FR:13-14", cap:2.0, rob:0.8, unit:"M³" },
+      { id:"sl4", group:"sludge", name:"INCINERATOR W.O. SERVICE TANK", frame:"FR:15-16", cap:2.0, rob:0.6, unit:"M³" },
+      { id:"bg1", group:"bilge", name:"BILGE WATER HOLDING TANK", frame:"FR:11-19", cap:61.4, rob:12.0, unit:"M³" },
+      { id:"fo1", group:"fo", name:"NO.1 FUEL OIL TANK (P)", frame:"FR:29-46", cap:450.0, rob:180.0, unit:"MT" },
+      { id:"fo2", group:"fo", name:"NO.1 FUEL OIL TANK (S)", frame:"FR:22-29", cap:450.0, rob:165.0, unit:"MT" },
+      { id:"lo1", group:"lo", name:"NO.1 CYL.O.STOR.T. (P)", frame:"FR:18-20", cap:35.0, rob:14.0, unit:"MT" },
+      { id:"sp1", group:"slop", name:"SLOP TANK (S)", frame:"FR:51-55", cap:250.0, rob:0.0, unit:"M³" }
+    ],
+    entries: [],
+    masterSignatures: {},
+    declDraft: {
+      portDest: "GIBRALTAR",
+      f1: "MV TITTERI / 7TXX / IMO 9418802",
+      f2: "ALGERIA",
+      f3: "",
+      f4: "",
+      f5: "",
+      f6: "",
+      f7: "",
+      choice: "some",
+      rows: {},
+      sigMode: "canvas",
+      sigDataUrl: "",
+      sigText: "",
+      sigDate: formatMarpolDate(today),
+      sigName: "A. GUERRACHE, CHIEF ENGINEER"
+    },
+    declHistory: [],
+    ports: {
+      last: { port:"", date:"", time:"10:00", receipt:"", facility:"", sludge:0, bilge:0, other:0, garbage:0 },
+      next: { port:"GIBRALTAR", date:"", time:"08:00", facility:"PORT RECEPTION FACILITY", sludge:0, bilge:0, other:0, garbage:0 },
+      history: []
+    }
+  };
+}
+
+let state = defaultState();
+let currentLang = localStorage.getItem(KEY_LANG) || "fr";
+let currentView = "dashboard";
+let regPage = 1;
+let currentGuideTab = "sec2";
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      const def = defaultState();
+      state = {
+        ...def,
+        ...parsed,
+        ship: { ...def.ship, ...(parsed.ship || {}) },
+        owsStatus: { ...def.owsStatus, ...(parsed.owsStatus || {}) },
+        declDraft: { ...def.declDraft, ...(parsed.declDraft || {}) },
+        ports: {
+          last: { ...def.ports.last, ...(parsed.ports?.last || {}) },
+          next: { ...def.ports.next, ...(parsed.ports?.next || {}) },
+          history: Array.isArray(parsed.ports?.history) ? parsed.ports.history : []
+        }
+      };
+    }
+  } catch(e){
+    console.error("State load error", e);
+  }
+}
+
+function saveState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e){
+    toast("Storage error: " + e.message);
+  }
+}
+
+function formatMarpolDate(isoDate){
+  if(!isoDate) return "";
+  const parts = isoDate.split("-");
+  if(parts.length !== 3) return isoDate.toUpperCase();
+  const y = parts[0], m = parseInt(parts[1],10)-1, d = parts[2];
+  return `${d}-${MONTHS[m] || "JAN"}-${y}`;
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> el.classList.remove("show"), 2600);
+}
+
+function t(key){
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
+}
+
+function applyLang(){
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if(I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+  });
+  document.querySelectorAll(".lang-indicator").forEach(el => el.textContent = currentLang.toUpperCase());
+  populateOpSelector();
+  renderAll();
+}
+
+function toggleLang(){
+  currentLang = currentLang === "fr" ? "en" : "fr";
+  localStorage.setItem(KEY_LANG, currentLang);
+  applyLang();
+  toast(currentLang === "fr" ? "Langue : Français (Écritures ORB en ANGLAIS)" : "Language: English");
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  const isLight = document.body.classList.contains("light");
+  localStorage.setItem(KEY_THEME, isLight ? "light" : "dark");
+  document.getElementById("theme-btn").textContent = isLight ? "🌙" : "☀️";
+}
+
+function showHome(){
+  updateHomeStats();
+  document.getElementById("home-screen").classList.remove("hidden");
+}
+
+function enterApp(view){
+  document.getElementById("home-screen").classList.add("hidden");
+  switchView(view || "dashboard");
+}
+
+function switchView(view){
+  currentView = view;
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = document.getElementById("view-" + view);
+  if(target) target.classList.add("active");
+  document.querySelectorAll(".bottom-nav .nav-item").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-view") === view);
+  });
+  if(view === "dashboard") renderDashboard();
+  if(view === "ops") { renderOpForm(); }
+  if(view === "register") renderRegister();
+  if(view === "decl") renderDecl();
+  if(view === "ports") renderPorts();
+  if(view === "guide") renderGuide();
+  if(view === "ship") renderShipSettings();
+  window.scrollTo(0, 0);
+}
+
+/* ===== VISUAL ASSETS (HOME BG & APP ICON WITH FALLBACKS) ===== */
+function makeOceanFallbackDataURL(){
+  const c = document.createElement("canvas");
+  c.width = 500; c.height = 900;
+  const ctx = c.getContext("2d");
+  const g1 = ctx.createLinearGradient(0,0,0,340);
+  g1.addColorStop(0,"#0022cc"); g1.addColorStop(0.7,"#1d68e8"); g1.addColorStop(1,"#a5d8ff");
+  ctx.fillStyle = g1; ctx.fillRect(0,0,500,340);
+  ctx.fillStyle = "rgba(255,255,255,0.88)";
+  [[70,290,55],[140,285,65],[225,298,48],[310,290,58],[405,275,70],[470,295,52]].forEach(([x,y,r])=>{
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  });
+  const g2 = ctx.createLinearGradient(0,335,0,900);
+  g2.addColorStop(0,"#0a369d"); g2.addColorStop(0.35,"#0066ff"); g2.addColorStop(0.7,"#00b4ff"); g2.addColorStop(1,"#00e5ff");
+  ctx.fillStyle = g2; ctx.fillRect(0,335,500,565);
+  return c.toDataURL("image/jpeg", 0.88);
+}
+
+function makeIconFallbackDataURL(){
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  const bg = ctx.createLinearGradient(0,0,512,512);
+  bg.addColorStop(0,"#0b1f37"); bg.addColorStop(1,"#1f0f29");
+  ctx.fillStyle = bg; ctx.fillRect(0,0,512,512);
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 10;
+  ctx.strokeRect(72,72,368,368);
+  const orb = ctx.createRadialGradient(256,256,20,256,256,155);
+  orb.addColorStop(0,"#38bdf8"); orb.addColorStop(0.6,"#a855f7"); orb.addColorStop(1,"rgba(15,23,42,0)");
+  ctx.fillStyle = orb; ctx.beginPath(); ctx.arc(256,256,155,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 108px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("ORB", 256, 260);
+  return c.toDataURL("image/png");
+}
+
+function applyVisualAssets(){
+  const homeEl = document.getElementById("home-screen");
+  const savedBg = localStorage.getItem(KEY_HOME_BG);
+  if(savedBg){
+    homeEl.style.backgroundImage = `url("${savedBg}")`;
+  } else {
+    const img = new Image();
+    img.onload = () => { homeEl.style.backgroundImage = `url("./1000029007.jpg")`; };
+    img.onerror = () => { homeEl.style.backgroundImage = `url("${makeOceanFallbackDataURL()}")`; };
+    img.src = "./1000029007.jpg";
+  }
+
+  const savedIcon = localStorage.getItem(KEY_APP_ICON);
+  const setIcons = (src) => {
+    ["home-app-icon","hdr-app-icon","phone-icon-preview"].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.src = src;
+    });
+    const fav = document.getElementById("dynamic-favicon");
+    if(fav) fav.href = src;
+    const apple = document.getElementById("dynamic-apple-icon");
+    if(apple) apple.href = src;
+  };
+  if(savedIcon){
+    setIcons(savedIcon);
+  } else {
+    const i2 = new Image();
+    i2.onload = () => setIcons("./1000029008.jpg");
+    i2.onerror = () => setIcons(makeIconFallbackDataURL());
+    i2.src = "./1000029008.jpg";
+  }
+}
+
+function handleHomeBgUpload(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem(KEY_HOME_BG, r.result);
+    applyVisualAssets();
+    toast(currentLang==="fr" ? "Fond d'écran mis à jour !" : "Home background updated!");
+  };
+  r.readAsDataURL(f);
+}
+
+function handleAppIconUpload(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    localStorage.setItem(KEY_APP_ICON, r.result);
+    applyVisualAssets();
+    toast(currentLang==="fr" ? "Icône mise à jour !" : "App icon updated!");
+  };
+  r.readAsDataURL(f);
+}
+
+function downloadIcon1024(){
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = 1024; c.height = 1024;
+    c.getContext("2d").drawImage(img, 0, 0, 1024, 1024);
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = "icon.png";
+    a.click();
+  };
+  img.src = document.getElementById("phone-icon-preview").src;
+}
+
+function resetVisualAssets(){
+  localStorage.removeItem(KEY_HOME_BG);
+  localStorage.removeItem(KEY_APP_ICON);
+  applyVisualAssets();
+  toast(currentLang==="fr" ? "Images par défaut restaurées" : "Default images restored");
+}
+
+/* ===== GUIDE 2021 DATA (INTERTANKO 4TH ED. JAN 2021) ===== */
+const GUIDE_DATA = {
+  fr: {
+    sec2: `
+      <h4>2.3 Procédures opérationnelles essentielles</h4>
+      <ul>
+        <li><strong>Obligation</strong> : Tout pétrolier ≥ 150 GT et tout autre navire ≥ 400 GT doit tenir un ORB Part I visé par l'Administration du pavillon.</li>
+        <li><strong>Format des dates</strong> : Toujours <code>dd-MONTH-yyyy</code> (ex. <code>20-MAR-2020</code>) pour la colonne Date ET la date de signature.</li>
+        <li><strong>Langue & Présentation</strong> : Au moins en anglais, français ou espagnol (recommandé : <strong>LETTRES MAJUSCULES</strong> à l'encre indélébile).</li>
+        <li><strong>Ordre chronologique</strong> : Enregistrer immédiatement après chaque opération (ne pas attendre la fin de semaine ou du voyage). Ne laisser aucune ligne entière vide entre deux écritures.</li>
+        <li><strong>Correction d'erreur (4.18b)</strong> : Barrer d'<strong>un seul trait</strong> de manière à rester lisible, signer et dater la rature, puis écrire la nouvelle entrée correcte.</li>
+        <li><strong>Signature</strong> : Chaque opération est signée et datée par l'officier responsable ; <strong>chaque page complétée est contresignée par le Capitaine</strong>.</li>
+        <li><strong>Conservation</strong> : <strong>3 ans</strong> à compter de la date de la dernière entrée. Un seul ORB officiel à bord — <em>interdiction absolue de tenir un ORB brouillon (« scrap ORB »)</em>.</li>
+      </ul>
+      <h4>2.4 Responsabilités</h4>
+      <ul>
+        <li><strong>Armateur / Bureau</strong> : Fourniture de l'ORB estampillé, formation du personnel, vérification lors des visites du Superintendent, archivage 3 ans.</li>
+        <li><strong>Capitaine (Master)</strong> : Contre-signature de chaque page, cohérence avec le journal de bord, information immédiate du Chef Mécanicien lors de l'entrée/sortie d'une <em>Zone Spéciale</em> (Annexe I Règle 1.11), vérification du Supplément IOPP (caisses + capacités).</li>
+        <li><strong>Officier Mécanicien / Chef Mécanicien</strong> : Enregistrement exact selon l'Annexe I Règle 17, tenue à jour des manuels/certificats OWS 15 ppm et alarme/arrêt automatique (stockage des données ≥ 18 mois selon MEPC.107(49) / MEPC.285(70)).</li>
+      </ul>`,
+    sec3: `
+      <h4>Liste des Codes A à I (MARPOL Annexe I, Règle 17)</h4>
+      <ul>
+        <li><strong>Code A (Items 1–4)</strong> : Ballastage ou nettoyage des soutes à combustible (identité caisse, date dernier nettoyage, méthode, transfert eau de lavage).</li>
+        <li><strong>Code B (Items 5–10)</strong> : Rejet d'eau de ballast sale ou de lavage des soutes à combustible (positions, vitesse, méthode 15 ppm / terre, m³).</li>
+        <li><strong>Code C (Items 11–12)</strong> : Collecte, transfert et élimination des résidus d'hydrocarbures (boues / sludge).
+          <br>• <code>C 11.1–11.3</code> : Relevé <strong>hebdomadaire obligatoire</strong> des caisses listées en <strong>IOPP Sec. 3.1</strong>.
+          <br>• <code>C 11.4</code> : Collecte manuelle <strong>par pompe uniquement</strong> d'une caisse non-IOPP 3.1 vers une caisse IOPP 3.1.
+          <br>• <code>C 12.1</code> : Débarquement vers installation portuaire (joindre reçu). <code>C 12.2</code> : Transfert interne entre caisses 3.1 ou purge d'eau décantée de 3.1 vers caisse de cale 3.3. <code>C 12.3</code> : Incinération (si IOPP 3.2.1 coché). <code>C 12.4</code> : Autre méthode (évaporation, transfert vers Slop Tank).</li>
+        <li><strong>Code D (Items 13–15)</strong> : Mise en marche non automatique du rejet à la mer (15.1 via 15 ppm en route), vers installations portuaires (15.2) ou transfert interne (15.3) des eaux de cale machine (IOPP Sec. 3.3).</li>
+        <li><strong>Code E (Items 16–18)</strong> : Mise en marche automatique (contacteurs à flotteur) de rejet ou transfert des eaux de cale, et retour en mode manuel.</li>
+        <li><strong>Code F (Items 19–21)</strong> : État du matériel de filtrage 15 ppm, de l'alarme 15 ppm ou du dispositif d'arrêt automatique (heure panne, remise en service, motif).</li>
+        <li><strong>Code G (Items 22–25)</strong> : Rejets accidentels ou exceptionnels d'hydrocarbures.</li>
+        <li><strong>Code H (Item 26.1–26.4)</strong> : Soutage de combustible (26.3) ou d'huile de graissage en vrac (26.4) en <strong>tonnes métriques (MT)</strong>. Les fûts conditionnés ne sont PAS à enregistrer.</li>
+        <li><strong>Code I</strong> : Procédures opérationnelles supplémentaires et remarques générales (déclaration volontaire ROB Bilge MEPC.1/Circ.640, scellement/descellement vanne overboard, entrée oubliée/corrigée, dé-soutage, maintenance OWS).</li>
+      </ul>`,
+    sec4: "",
+    sec5: `
+      <h4>10 Clarifications Additionnelles (Section 5 — Guide 2021)</h4>
+      <ol>
+        <li><strong>Relevé périodique caisse eaux de cale (Bilge)</strong> : NON obligatoire. S'il est fait volontairement (MEPC.1/Circ.640), utiliser le <strong>Code I</strong>.</li>
+        <li><strong>Maintenance de routine OWS</strong> : Enregistrement volontaire dans l'ORB (obligatoire dans le PMS). Toute <em>panne</em> doit obligatoirement être portée sous <strong>Code F</strong>.</li>
+        <li><strong>Pourcentage de génération de sludge (1 %)</strong> : Aucune exigence MARPOL d'un % fixe ; le facteur K₁=0,01 sert uniquement au dimensionnement des caisses (UI 15).</li>
+        <li><strong>Condensats réfrigérant d'air MP (Air Cooler Drain)</strong> : Aucun enregistrement séparé requis ; le volume est inclus dans le ROB de la caisse de cale sous Code D.</li>
+        <li><strong>Déchets huileux et filtres usagés</strong> : Incinération ou débarquement à enregistrer uniquement dans le <strong>Garbage Record Book (GRB)</strong>.</li>
+        <li><strong>Purge d'eau des caisses d'huile de graissage & transferts internes LO</strong> : NON requis dans l'ORB (sauf transfert d'huile usée vers une caisse sludge IOPP 3.1 → C 11.4, ou purge d'eau d'une caisse sludge 3.1 → C 12.2).</li>
+        <li><strong>Heure UTC ou Heure Locale</strong> : Le guide recommande d'enregistrer la date et l'heure en <strong>HEURE LOCALE DU NAVIRE</strong> correspondant à la position réelle.</li>
+        <li><strong>Très petites quantités d'huile (10–30 L, canots / groupe secours)</strong> : Non mesurables au sondage et sans pompe → C 11.4 ne s'applique pas ; une simple entrée <strong>Code I</strong> est recommandée par transparence.</li>
+        <li><strong>Combustible hors-spécification (« Bad Fuel »)</strong> : Dé-soutage normal sous <strong>4.19 (Code I)</strong>. Si refusé par le port (MEPC.1/Circ.881), avec accord Pavillon/État côtier : transfert pompe vers sludge (<strong>C 11.4</strong>) puis barge (<strong>C 12.1</strong>) ou incinération si faible volume (<strong>C 12.3</strong>).</li>
+        <li><strong>Voie d'eau inattendue</strong> : Pompage normal via séparateur 15 ppm sous <strong>D 15.1</strong> ; si voie d'eau massive mettant en danger le navire, rejet d'urgence enregistré sous <strong>Code G</strong>.</li>
+      </ol>`
+  },
+  en: {
+    sec2: `
+      <h4>2.3 Essential Operational Procedures</h4>
+      <ul>
+        <li><strong>Requirement</strong>: Required on every oil tanker ≥ 150 GT and every other ship ≥ 400 GT, endorsed by Flag Administration.</li>
+        <li><strong>Date Format</strong>: Always <code>dd-MONTH-yyyy</code> (e.g. <code>20-MAR-2020</code>) for both Date column and signature date.</li>
+        <li><strong>Language & Clarity</strong>: At least English, French or Spanish. Recommended: <strong>CAPITAL LETTERS</strong> with indelible ink.</li>
+        <li><strong>Chronological Order</strong>: Complete immediately upon completion of each operation. Leave no full blank lines between entries.</li>
+        <li><strong>Mistakes (4.18b)</strong>: Strike through with a <strong>single line</strong> remaining legible, sign & date, then write the correct entry.</li>
+        <li><strong>Signatures</strong>: Each operation signed & dated by Officer in Charge; <strong>each completed page countersigned by the Master</strong>.</li>
+        <li><strong>Preservation</strong>: Keep on board for <strong>3 years</strong> from last entry. One official ORB only — <em>no scrap ORB permitted</em>.</li>
+      </ul>
+      <h4>2.4 Responsibilities</h4>
+      <ul>
+        <li><strong>Company / Office</strong>: Provide endorsed ORB, staff training, Superintendent audits, 3-year archiving.</li>
+        <li><strong>Master</strong>: Countersign every page, verify alignment with Deck/Engine logs, notify Chief Engineer upon entering/leaving <em>Special Areas</em>, verify IOPP Supplement tank names & capacities.</li>
+        <li><strong>Responsible Engine Officer / C/E</strong>: Accurate entries per MARPOL Annex I Reg. 17, maintain 15 ppm OWS & alarm/stopping device certificates and 18-month electronic records (MEPC.107(49)/MEPC.285(70)).</li>
+      </ul>`,
+    sec3: `
+      <h4>List of Operational Codes A to I (MARPOL Annex I, Reg. 17)</h4>
+      <ul>
+        <li><strong>Code A (Items 1–4)</strong>: Ballasting or cleaning of oil fuel tanks.</li>
+        <li><strong>Code B (Items 5–10)</strong>: Discharge of dirty ballast or cleaning water from oil fuel tanks.</li>
+        <li><strong>Code C (Items 11–12)</strong>: Collection, transfer & disposal of oil residues (sludge).
+          <br>• <code>C 11.1–11.3</code>: <strong>Mandatory weekly recording</strong> of all <strong>IOPP Sec. 3.1</strong> sludge tanks.
+          <br>• <code>C 11.4</code>: Manual <strong>pump transfer only</strong> from any non-3.1 tank to an IOPP 3.1 sludge tank.
+          <br>• <code>C 12.1</code>: Disposal to reception facilities (attach receipt). <code>C 12.2</code>: Internal transfer between 3.1 tanks or draining settled water from 3.1 tank to 3.3 bilge tank. <code>C 12.3</code>: Incineration (requires IOPP 3.2.1). <code>C 12.4</code>: Other method (evaporation, transfer to slop tank).</li>
+        <li><strong>Code D (Items 13–15)</strong>: Non-automatic overboard discharge via 15 ppm OWS (15.1), shore reception (15.2) or transfer (15.3) of machinery space bilge water (IOPP Sec. 3.3).</li>
+        <li><strong>Code E (Items 16–18)</strong>: Automatic starting (floater switches) of bilge discharge/transfer and return to manual operation.</li>
+        <li><strong>Code F (Items 19–21)</strong>: Condition of 15 ppm oil filtering equipment, 15 ppm alarm or automatic stopping device.</li>
+        <li><strong>Code G (Items 22–25)</strong>: Accidental or other exceptional discharges of oil.</li>
+        <li><strong>Code H (Item 26.1–26.4)</strong>: Bunkering of fuel oil (26.3) or bulk lubricating oil (26.4) in <strong>metric tonnes (MT)</strong>. Packaged drums are NOT recorded.</li>
+        <li><strong>Code I</strong>: Additional operational procedures & general remarks (voluntary bilge ROB MEPC.1/Circ.640, valve sealing/unsealing, missed/corrected entry, de-bunkering, OWS maintenance).</li>
+      </ul>`,
+    sec4: "",
+    sec5: `
+      <h4>10 Additional Clarifications (Section 5 — 2021 Guide)</h4>
+      <ol>
+        <li><strong>Weekly bilge tank ROB</strong>: NOT mandatory. If recorded voluntarily (MEPC.1/Circ.640), use <strong>Code I</strong>.</li>
+        <li><strong>Routine OWS maintenance</strong>: Voluntary in ORB (record in PMS). Any <em>failure</em> must be logged under <strong>Code F</strong>.</li>
+        <li><strong>Sludge generation (%)</strong>: No mandatory MARPOL %; K₁=0.01 is a tank design factor only (UI 15).</li>
+        <li><strong>Main Engine air cooler drain</strong>: No separate ORB entry required; included in bilge tank ROB under Code D.</li>
+        <li><strong>Oily garbage & used filters</strong>: Record in <strong>Garbage Record Book (GRB)</strong> only.</li>
+        <li><strong>LO tank water draining & internal LO transfer</strong>: NOT required in ORB (distinguish from disposal to 3.1 sludge tank → C 11.4, or sludge water drain → C 12.2).</li>
+        <li><strong>Ship Local Time vs UTC</strong>: Recommended to record both date and time in <strong>SHIP'S LOCAL TIME</strong>.</li>
+        <li><strong>Very small LO amounts (10–30 L, lifeboat/emg gen)</strong>: Not pump-transferred → C 11.4 does not apply; optional <strong>Code I</strong> entry for transparency.</li>
+        <li><strong>Non-compliant "Bad Fuel"</strong>: Normal de-bunkering under <strong>4.19 (Code I)</strong>. If prohibited in port (MEPC.1/Circ.881), with Flag/Coastal approval: pump to sludge (<strong>C 11.4</strong>) then barge (<strong>C 12.1</strong>) or incinerate if small (<strong>C 12.3</strong>).</li>
+        <li><strong>Unexpected water ingress</strong>: Normal oily water via 15 ppm under <strong>D 15.1</strong>; massive emergency jeopardizing ship safety under <strong>Code G</strong>.</li>
+      </ol>`
+  }
+};
+
+/* ===== OPERATIONS CATALOG (ALL INTERTANKO 4TH ED. EXAMPLES + CODES A,B,E,G,I) ===== */
+const OP_CATALOG = [
+  { id:"4.1", code:"H", grp:"Bunkers (Code H)", fr:"4.1 — Soutage de combustible (H 26.1–26.3)", en:"4.1 — Bunkering of Fuel Oil (H 26.1–26.3)", note:"Separate entry for each fuel grade. Quantities in Metric Tonnes (MT)." },
+  { id:"4.2", code:"H", grp:"Bunkers (Code H)", fr:"4.2 — Soutage huile de graissage en vrac (H 26.1/26.2/26.4)", en:"4.2 — Bunkering of Bulk Lube Oil (H 26.1/26.2/26.4)", note:"Bulk only (MT). Packaged drums (55 gal) are NOT required in ORB." },
+  { id:"4.3", code:"D", grp:"Bilge Water (Code D)", fr:"4.3 — Pompage cales machine → Caisse eaux de cale (D 13/14/15.3)", en:"4.3 — Pumping ER Bilges to Bilge Holding Tank (D 13/14/15.3)", note:"Tank name & capacity must strictly match IOPP Supplement Sec. 3.3." },
+  { id:"4.4", code:"D", grp:"Bilge Water (Code D)", fr:"4.4 — Rejet mer via séparateur 15 ppm depuis Caisse de cale (D 13/14/15.1)", en:"4.4 — Overboard via 15 ppm OWS from Bilge Tank (D 13/14/15.1)", note:"Ship must be EN ROUTE. Qty must be ≤ OWS max throughput (capacity × hours). Obtain START/STOP Lat/Long from Bridge OOW." },
+  { id:"4.5", code:"D", grp:"Bilge Water (Code D)", fr:"4.5 — Rejet mer via séparateur 15 ppm depuis Puisards machine (D 13/14/15.1)", en:"4.5 — Overboard via 15 ppm OWS from ER Bilge Wells (D 13/14/15.1)", note:"Ship must be EN ROUTE. 15 ppm alarm & auto-stop operational (MEPC.107(49))." },
+  { id:"4.6", code:"D", grp:"Bilge Water (Code D)", fr:"4.6 — Débarquement eaux de cale vers installation portuaire (D 13/14/15.2)", en:"4.6 — Disposal of Bilge Water to Shore Reception (D 13/14/15.2)", note:"Standard discharge connection only. Keep official receipt attached to ORB Part I." },
+  { id:"4.7", code:"D", grp:"Bilge Water (Code D)", fr:"4.7 — Transfert eaux de cale vers Slop Tank (D 13/14/15.3)", en:"4.7 — Transfer Bilge Water to Slop Tank (D 13/14/15.3)", note:"Requires IOPP Suppl. 3.2.3 endorsement + Company agreement + ORB Part II entry." },
+  { id:"4.8", code:"C", grp:"Sludge Handling (Code C)", fr:"4.8 — Relevé HEBDOMADAIRE des caisses à boues (C 11.1–11.3)", en:"4.8 — WEEKLY Recording of Sludge Tanks (C 11.1–11.3)", note:"Mandatory once per week for ALL tanks listed in IOPP Supplement Sec. 3.1." },
+  { id:"4.9", code:"C", grp:"Sludge Handling (Code C)", fr:"4.9 — Collecte manuelle par pompe vers caisse boues 3.1 (C 11.1–11.4)", en:"4.9 — Manual Pump Collection into Sludge Tank (C 11.1–11.4)", note:"PUMP transfer only from a non-IOPP 3.1 tank (e.g. sump, drain tank) to an IOPP 3.1 sludge tank." },
+  { id:"4.10", code:"C", grp:"Sludge Handling (Code C)", fr:"4.10 — Transfert de boues entre deux caisses 3.1 (C 12.2)", en:"4.10 — Transfer of Sludge between 3.1 Sludge Tanks (C 12.2)", note:"Both source and destination tanks must be listed in IOPP Supplement Sec. 3.1." },
+  { id:"4.11", code:"C", grp:"Sludge Handling (Code C)", fr:"4.11 — Purge d'eau décantée d'une caisse boues 3.1 → Caisse cale 3.3 (C 12.2)", en:"4.11 — Draining Settled Water from Sludge Tank to Bilge Tank (C 12.2)", note:"Only via self-closing drain valve with visual monitoring. No separate Code D entry needed." },
+  { id:"4.12", code:"C", grp:"Sludge Handling (Code C)", fr:"4.12 — Évaporation d'eau par chauffage des boues (C 12.4)", en:"4.12 — Heating Sludge to Reduce Volume by Evaporation (C 12.4)", note:"IOPP Sec. 3.1 tank identity required (MEPC.1/Circ.736/Rev.2 Ex. #8)." },
+  { id:"4.13", code:"C", grp:"Sludge Handling (Code C)", fr:"4.13 — Incinération des boues (C 12.3)", en:"4.13 — Sludge Incineration (C 12.3)", note:"Permitted ONLY if IOPP Suppl. 3.2.1 is endorsed. Qty must be ≤ incinerator capacity × hours." },
+  { id:"4.14", code:"C", grp:"Sludge Handling (Code C)", fr:"4.14 — Débarquement des boues vers installation/barge portuaire (C 12.1)", en:"4.14 — Sludge Disposal to Port Reception / Barge (C 12.1)", note:"Obtain and retain official receipt/certificate with ORB Part I." },
+  { id:"4.15", code:"C", grp:"Sludge Handling (Code C)", fr:"4.15 — Transfert des boues vers Slop Tank (C 12.4)", en:"4.15 — Transfer Sludge from 3.1 Tank to Slop Tank (C 12.4)", note:"Requires IOPP Suppl. 3.2.3 endorsement + Company agreement + ORB Part II entry." },
+  { id:"4.16a", code:"F", grp:"OWS Failure & Seals (F / I)", fr:"4.16a — Panne séparateur 15 ppm / alarme / arrêt auto (F 19/20/21)", en:"4.16a — Failure of 15 ppm OWS / Alarm / Stopping Device (F 19/20/21)", note:"Must be followed by a Code I entry (4.16b) sealing the overboard valve." },
+  { id:"4.16b", code:"I", grp:"OWS Failure & Seals (F / I)", fr:"4.16b — Scellement vanne overboard OWS 15 ppm (Code I)", en:"4.16b — Sealing of 15 ppm OWS Overboard Valve (Code I)", note:"Record Valve Number and Seal Number after OWS failure." },
+  { id:"4.17a", code:"F", grp:"OWS Failure & Seals (F / I)", fr:"4.17a — Remise en service séparateur 15 ppm (F 19/20/21)", en:"4.17a — Restoration of 15 ppm OWS Operation (F 19/20/21)", note:"F 19 keeps initial failure time/date; F 20 records restoration time. Follow with 4.17b." },
+  { id:"4.17b", code:"I", grp:"OWS Failure & Seals (F / I)", fr:"4.17b — Bris de scellé vanne overboard OWS 15 ppm (Code I)", en:"4.17b — Breaking Seal of 15 ppm OWS Overboard Valve (Code I)", note:"Record Valve Number and original Seal Number broken upon restoration." },
+  { id:"4.18a", code:"I", grp:"Corrections & Other (Code I)", fr:"4.18a — Entrée opérationnelle oubliée (Code I + double date/signature)", en:"4.18a — Missed Operational Entry (Code I + dual date/signature)", note:"Exceptional cases only. Date(1) = original operation date; Date(2) = current date." },
+  { id:"4.19", code:"I", grp:"Corrections & Other (Code I)", fr:"4.19 — Dé-soutage combustible hors-spécification (Code I)", en:"4.19 — De-bunkering of Out-of-Spec Fuel Oil (Code I)", note:"Attach receiver receipt & certificate (MEPC.1/Circ.736/Rev.2 Ex. #22)." },
+  { id:"4.20", code:"C", grp:"Corrections & Other (Code I)", fr:"4.20 — Entrée répartie sur deux pages (Suite de page)", en:"4.20 — Entry Spanning Two Pages (Page Continuation)", note:"Repeat Date and Code letter on the first line of the next page." },
+  { id:"4.21", code:"I", grp:"Corrections & Other (Code I)", fr:"4.21 — Vidange & remplissage unité de séparation pour maintenance", en:"4.21 — Emptying & Refilling Bilge Separation Unit for Maintenance", note:"Ref. Example 10-1 in revised MEPC.1/Circ.736/Rev.2." },
+  { id:"I_VOL", code:"I", grp:"Corrections & Other (Code I)", fr:"Code I — Déclaration volontaire (ROB Bilge Circ.640 / Petite huile 10–30L)", en:"Code I — Voluntary Declaration (Bilge ROB Circ.640 / Small LO 10–30L)", note:"MEPC.1/Circ.640 voluntary Bilge ROB or Sec. 5 small lube oil disposal (10–30 L)." },
+  { id:"A", code:"A", grp:"Other MARPOL Codes (A, B, E, G)", fr:"Code A — Ballastage ou nettoyage de soute à combustible (A 1–4)", en:"Code A — Ballasting or Cleaning of Oil Fuel Tanks (A 1–4)", note:"Record tank identity, last cleaning date, cleaning method & wash water transfer." },
+  { id:"B", code:"B", grp:"Other MARPOL Codes (A, B, E, G)", fr:"Code B — Rejet ballast sale / eau lavage soute combustible (B 5–10)", en:"Code B — Discharge of Dirty Ballast / Cleaning Water (B 5–10)", note:"Record positions at start/completion, ship speed, method (15 ppm / shore), m³." },
+  { id:"E", code:"E", grp:"Other MARPOL Codes (A, B, E, G)", fr:"Code E — Mise en mode automatique / manuel pompage cales (E 16–18)", en:"Code E — Automatic / Manual Mode Bilge System (E 16–18)", note:"Bilge systems with floater switches activating automatic transfer/discharge." },
+  { id:"G", code:"G", grp:"Other MARPOL Codes (A, B, E, G)", fr:"Code G — Rejet accidentel ou exceptionnel d'hydrocarbures (G 22–25)", en:"Code G — Accidental or Exceptional Discharge of Oil (G 22–25)", note:"Time, place/position, approximate quantity & oil type, circumstances." }
+];
+
+function populateOpSelector(){
+  const sel = document.getElementById("op-type");
+  if(!sel) return;
+  const prev = sel.value || "4.8";
+  const groups = {};
+  OP_CATALOG.forEach(o => {
+    if(!groups[o.grp]) groups[o.grp] = [];
+    groups[o.grp].push(o);
+  });
+  sel.innerHTML = Object.keys(groups).map(g =>
+    `<optgroup label="${esc(g)}">` +
+    groups[g].map(o => `<option value="${o.id}">${esc(currentLang==="fr"?o.fr:o.en)}</option>`).join("") +
+    `</optgroup>`
+  ).join("");
+  sel.value = OP_CATALOG.some(o=>o.id===prev) ? prev : "4.8";
+}
+
+function tanksByGroup(grp){
+  return state.tanks.filter(x => x.group === grp);
+}
+
+function tankLabel(tk){
+  return tk ? `${tk.name}${tk.frame ? " ("+tk.frame+")" : ""}` : "UNKNOWN TANK";
+}
+
+function tankSelectHTML(id, grp, label){
+  const list = grp ? tanksByGroup(grp) : state.tanks;
+  const opts = list.map(tk => `<option value="${tk.id}">${esc(tankLabel(tk))} — Cap ${tk.cap} ${tk.unit} (ROB: ${tk.rob})</option>`).join("");
+  return `<div class="field"><label>${esc(label)}</label><select id="${id}" onchange="updateOpPreview()">${opts || '<option value="">—</option>'}</select></div>`;
+}
+
+function openOpPreset(opId){
+  switchView("ops");
+  const sel = document.getElementById("op-type");
+  if(sel){ sel.value = opId; renderOpForm(); }
+}
+
+function renderOpForm(){
+  const opId = document.getElementById("op-type").value;
+  const meta = OP_CATALOG.find(o => o.id === opId);
+  const gBox = document.getElementById("op-guidance");
+  if(meta && meta.note){ gBox.style.display="block"; gBox.textContent = "ℹ️ " + meta.note; } else { gBox.style.display="none"; }
+
+  const dateEl = document.getElementById("op-date");
+  if(!dateEl.value) dateEl.value = new Date().toISOString().slice(0,10);
+  const offEl = document.getElementById("op-officer");
+  if(!offEl.value) offEl.value = state.ship.officer;
+
+  const box = document.getElementById("op-dynamic-fields");
+  let h = "";
+  const today = dateEl.value || new Date().toISOString().slice(0,10);
+
+  if(opId === "4.1" || opId === "4.2"){
+    const isFO = opId === "4.1";
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Port / Place of Bunkering (26.1)</label><input id="f-place" value="ALGIERS" oninput="updateOpPreview()"></div>
+        <div class="field"><label>${isFO ? "Grade & %S (ex. ISO-F-RMG 380 HFO 0.5% S)" : "Lube Oil Grade (ex. CYL. OIL TARO 50)"}</label><input id="f-grade" value="${isFO?"ISO-F-RMG 380 HFO 0.5% S":"CYL. OIL SAE 50"}" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Start Date & Time (26.2)</label><input id="f-start" value="${formatMarpolDate(today)}-08:00 HRS" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Stop Date & Time (26.2)</label><input id="f-stop" value="${formatMarpolDate(today)}-12:00 HRS" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        ${tankSelectHTML("f-tank1", isFO?"fo":"lo", "Tank 1")}
+        <div class="field"><label>Qty Added Tank 1 (MT)</label><input type="number" step="0.1" id="f-qty1" value="100" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        ${tankSelectHTML("f-tank2", isFO?"fo":"lo", "Tank 2 (Optional — leave qty 0 if unused)")}
+        <div class="field"><label>Qty Added Tank 2 (MT)</label><input type="number" step="0.1" id="f-qty2" value="0" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.3"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-dst", "bilge", "Destination Bilge Holding Tank (IOPP 3.3)")}
+        <div class="field"><label>Quantity Pumped (M³)</label><input type="number" step="0.1" id="f-qty" value="2.0" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Start Time (HRS)</label><input type="time" id="f-tstart" value="08:30" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Stop Time (HRS)</label><input type="time" id="f-tstop" value="09:00" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.4" || opId === "4.5"){
+    h = `
+      <div class="grid-2">
+        ${opId==="4.4" ? tankSelectHTML("f-src", "bilge", "Source Bilge Holding Tank (IOPP 3.3)") : `<div class="field"><label>Source</label><input value="ENGINE-ROOM BILGE WELLS" disabled></div>`}
+        <div class="field"><label>Quantity Discharged (M³)</label><input type="number" step="0.1" id="f-qty" value="5.0" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Start Time (HRS)</label><input type="time" id="f-tstart" value="10:00" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Stop Time (HRS)</label><input type="time" id="f-tstop" value="12:00" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Position at START (Lat / Long)</label><input id="f-pos1" value="36 DEG 52 MIN N, 003 DEG 12 MIN E" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Position at STOP (Lat / Long)</label><input id="f-pos2" value="36 DEG 58 MIN N, 003 DEG 35 MIN E" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.6"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "bilge", "Source Bilge Holding Tank (IOPP 3.3)")}
+        <div class="field"><label>Quantity Disposed (M³)</label><input type="number" step="0.1" id="f-qty" value="10.0" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Start Time</label><input type="time" id="f-tstart" value="13:00" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Stop Time</label><input type="time" id="f-tstop" value="15:00" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Port Reception Facility</label><input id="f-port" value="ROTTERDAM" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Receipt No.</label><input id="f-receipt" value="453" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.7"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "bilge", "Source Bilge Holding Tank (IOPP 3.3)")}
+        ${tankSelectHTML("f-dst", "slop", "Destination Slop Tank")}
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Quantity Transferred (M³)</label><input type="number" step="0.1" id="f-qty" value="5.0" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Start Time</label><input type="time" id="f-tstart" value="10:00" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Stop Time</label><input type="time" id="f-tstop" value="11:30" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.8"){
+    const sludges = tanksByGroup("sludge");
+    h = `<div class="alert alert-ok">Relevé simultané de toutes les caisses IOPP Section 3.1 — ajustez les ROB mesurés :</div>` +
+      sludges.map(tk => `
+        <div class="grid-2" style="align-items:center;">
+          <div class="field"><label>${esc(tankLabel(tk))} (Cap: ${tk.cap} M³)</label><input disabled value="${esc(tankLabel(tk))}"></div>
+          <div class="field"><label>ROB Actuel (M³)</label><input type="number" step="0.1" class="f-weekly-rob" data-tid="${tk.id}" value="${tk.rob}" oninput="updateOpPreview()"></div>
+        </div>`).join("");
+  } else if(opId === "4.9"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-dst", "sludge", "Destination Sludge Tank (IOPP 3.1)")}
+        <div class="field"><label>Quantity Collected by Pump (M³)</label><input type="number" step="0.1" id="f-qty" value="1.0" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="field"><label>Collected From (Non-IOPP 3.1 Tank, e.g. NO 1 AUX. ENGINE SUMP TANK)</label><input id="f-from" value="NO 1 AUX. ENGINE SUMP TANK" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "4.10"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "sludge", "From Sludge Tank (IOPP 3.1)")}
+        ${tankSelectHTML("f-dst", "sludge", "To Sludge Tank (IOPP 3.1)")}
+      </div>
+      <div class="field"><label>Quantity Transferred (M³)</label><input type="number" step="0.1" id="f-qty" value="1.0" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "4.11"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "sludge", "From Sludge Tank (IOPP 3.1)")}
+        ${tankSelectHTML("f-dst", "bilge", "To Bilge Water Holding Tank (IOPP 3.3)")}
+      </div>
+      <div class="field"><label>Settled Water Drained (M³)</label><input type="number" step="0.1" id="f-qty" value="0.2" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "4.12"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "sludge", "Sludge Tank Heated (IOPP 3.1)")}
+        <div class="field"><label>Water Evaporated (M³)</label><input type="number" step="0.1" id="f-qty" value="0.2" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.13"){
+    h = `
+      <div class="grid-3">
+        ${tankSelectHTML("f-src", "sludge", "Incinerator Service Tank (IOPP 3.1)")}
+        <div class="field"><label>Sludge Burned (M³)</label><input type="number" step="0.05" id="f-qty" value="0.5" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Duration (HOURS)</label><input type="number" step="0.5" id="f-hrs" value="8" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.14"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "sludge", "Source Sludge Tank (IOPP 3.1)")}
+        <div class="field"><label>Quantity Disposed (M³)</label><input type="number" step="0.1" id="f-qty" value="5.0" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Barge / Facility Name</label><input id="f-barge" value="SLUDGE BARGE II" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Port</label><input id="f-port" value="ALGIERS" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Receipt No.</label><input id="f-receipt" value="653" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.15"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "sludge", "From Sludge Tank (IOPP 3.1)")}
+        ${tankSelectHTML("f-dst", "slop", "To Slop Tank")}
+      </div>
+      <div class="field"><label>Quantity Transferred (M³)</label><input type="number" step="0.1" id="f-qty" value="3.0" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "4.16a"){
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Time of Failure — F 19 (HRS)</label><input type="time" id="f-tfail" value="09:00" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Expected Operational — F 20</label><input id="f-top" value="UNKNOWN (SPARE PARTS ORDERED)" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="field"><label>Reason for Failure — F 21</label><input id="f-reason" value="FAILURE OF FILTER ELEMENT" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "4.16b" || opId === "4.17b"){
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Overboard Valve Number</label><input id="f-valve" value="${esc(state.owsStatus.valveNo || state.ship.owsValve)}" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Seal Number</label><input id="f-seal" value="${esc(state.owsStatus.sealNo || "158634")}" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.17a"){
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Initial Failure Date & Time — F 19</label><input id="f-tfail" value="${esc(state.owsStatus.failDate ? state.owsStatus.failDate + ' ' + state.owsStatus.failTime : '09:00 HRS')}" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Restored Time — F 20 (HRS)</label><input type="time" id="f-trest" value="13:00" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="field"><label>Reason for Failure — F 21</label><input id="f-reason" value="${esc(state.owsStatus.failReason || "FAILURE OF FILTER ELEMENT")}" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "4.18a"){
+    h = `
+      <div class="grid-3">
+        <div class="field"><label>Original Operation Date(1)</label><input type="date" id="f-orig-date" value="${today}" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Missed Code (A–I)</label><input id="f-mcode" value="C" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Missed Item No.</label><input id="f-mitem" value="12.2" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="field"><label>Missed Operation Particulars</label><textarea rows="3" id="f-mtext" oninput="updateOpPreview()">2 M3 SLUDGE TRANSFERRED FROM SLUDGE TANK TO WASTE OIL TANK</textarea></div>`;
+  } else if(opId === "4.19"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "fo", "Fuel Oil Tank De-bunkered")}
+        <div class="field"><label>Quantity Removed (MT)</label><input type="number" step="0.1" id="f-qty" value="100" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Fuel Grade & %S</label><input id="f-grade" value="ISO-F-RMG 380 HFO 3.2% S" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Barge / Port / Receipt No.</label><input id="f-barge" value='BARGE "ACRON III" AT ALGIERS PORT, RECEIPT NO: 245' oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Start</label><input id="f-start" value="${formatMarpolDate(today)} AT 09:00 HRS" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Stop</label><input id="f-stop" value="${formatMarpolDate(today)} AT 16:00 HRS" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "4.20"){
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Continued Code</label><input id="f-ccode" value="C" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Continued Item No.</label><input id="f-citem" value="12.3" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="field"><label>Continuation Text (Next Page First Row)</label><textarea rows="2" id="f-ctext" oninput="updateOpPreview()">BURNED IN INCINERATOR FOR 6 HRS.</textarea></div>`;
+  } else if(opId === "4.21"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-dst", "bilge", "To Oily Bilge Holding Tank (IOPP 3.3)")}
+        <div class="field"><label>Bilge Water Emptied (M³)</label><input type="number" step="0.1" id="f-qty" value="1.5" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "I_VOL"){
+    const bg = tanksByGroup("bilge")[0];
+    h = `
+      <div class="field"><label>Sub-type</label>
+        <select id="f-ivol-type" onchange="updateOpPreview()">
+          <option value="bilge_rob">Voluntary Weekly Bilge Holding Tank ROB (MEPC.1/Circ.640)</option>
+          <option value="small_lo">Small Lube Oil Disposal 10–30 L (Lifeboat / Emg. Gen — Sec. 5)</option>
+          <option value="custom">Other General Remark (Code I)</option>
+        </select>
+      </div>
+      <div class="field"><label>Details</label><input id="f-ivol-txt" value="${bg ? tankLabel(bg)+' RETAINED '+bg.rob+' M3 (CAPACITY '+bg.cap+' M3)' : '20 LITRES USED LUBE OIL FROM EMERGENCY GENERATOR DISPOSED TO SLUDGE TANK'}" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "A"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "fo", "Oil Fuel Tank (A 1)")}
+        <div class="field"><label>Cleaned Since Last Oil? / Type of Oil (A 2)</label><input id="f-a2" value="NO, PREVIOUSLY CARRIED HFO RMG 380" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Position & Time Start/End (A 3.1 / 4.1)</label><input id="f-a3" value="36 DEG 45 MIN N, 003 DEG 05 MIN E — 08:00 TO 12:00 HRS" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Method / Qty M³ (A 3.2-3.3 / 4.2)</label><input id="f-a4" value="RINSING THROUGH, 15 M3 CLEANING WATER TRANSFERRED TO SLOP TANK" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "B"){
+    h = `
+      <div class="grid-2">
+        ${tankSelectHTML("f-src", "fo", "Identity of Tank (B 5)")}
+        <div class="field"><label>Ship Speed (knots) & Qty M³ (B 8 / B 10)</label><input id="f-b8" value="12 KNOTS / 10 M3" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Position Start (B 6)</label><input id="f-b6" value="36 DEG 50 MIN N, 003 DEG 10 MIN E" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Position Stop (B 7)</label><input id="f-b7" value="36 DEG 55 MIN N, 003 DEG 25 MIN E" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="field"><label>Method (B 9.1 15 PPM / B 9.2 Reception Facilities)</label><input id="f-b9" value="THROUGH 15 PPM EQUIPMENT" oninput="updateOpPreview()"></div>`;
+  } else if(opId === "E"){
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Item (E 16 / E 17 / E 18)</label>
+          <select id="f-eitem" onchange="updateOpPreview()">
+            <option value="16">16 — Auto mode overboard via 15 ppm</option>
+            <option value="17">17 — Auto mode transfer to bilge holding tank</option>
+            <option value="18">18 — System put back into manual operation</option>
+          </select>
+        </div>
+        <div class="field"><label>Time & Position / Tank</label><input id="f-etxt" value="08:00 HRS — BILGE WATER HOLDING TANK (FR:11-19)" oninput="updateOpPreview()"></div>
+      </div>`;
+  } else if(opId === "G"){
+    h = `
+      <div class="grid-2">
+        <div class="field"><label>Time of Occurrence (G 22)</label><input type="time" id="f-g22" value="14:15" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Place or Position (G 23)</label><input id="f-g23" value="36 DEG 45 MIN N, 003 DEG 05 MIN E" oninput="updateOpPreview()"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Approx. Qty & Type of Oil (G 24)</label><input id="f-g24" value="0.05 M3 HYDRAULIC OIL" oninput="updateOpPreview()"></div>
+        <div class="field"><label>Circumstances & Reasons (G 25)</label><input id="f-g25" value="HOSE RUPTURE DURING DECK CRANE OPERATION, CONTAINED IMMEDIATELY" oninput="updateOpPreview()"></div>
+      </div>`;
+  }
+
+  box.innerHTML = h;
+  updateOpPreview();
+}
+
+function getTank(id){ return state.tanks.find(x => x.id === id); }
+function gv(id){ const el = document.getElementById(id); return el ? el.value : ""; }
+function gn(id){ return parseFloat(gv(id)) || 0; }
+
+function timeDiffHours(t1, t2){
+  if(!t1 || !t2) return 0;
+  const [h1,m1] = t1.split(":").map(Number);
+  const [h2,m2] = t2.split(":").map(Number);
+  let diff = (h2*60 + m2) - (h1*60 + m1);
+  if(diff <= 0) diff += 24*60;
+  return diff / 60;
+}
+
+function buildOpDraft(){
+  const opId = gv("op-type");
+  const dateIso = gv("op-date") || new Date().toISOString().slice(0,10);
+  const mDate = formatMarpolDate(dateIso);
+  const officer = (gv("op-officer") || state.ship.officer).toUpperCase();
+  const sig = `SIGNED: (${officer}) ${mDate}`;
+  const warnings = [];
+  const rows = []; // { date, code, item, text }
+  const tankUpdates = []; // { id, newRob }
+
+  if(opId === "4.1" || opId === "4.2"){
+    const isFO = opId === "4.1";
+    const t1 = getTank(gv("f-tank1")), t2 = getTank(gv("f-tank2"));
+    const q1 = gn("f-qty1"), q2 = gn("f-qty2"), tot = +(q1 + q2).toFixed(2);
+    if(tot <= 0) warnings.push({lvl:"danger", msg:"Quantity bunkered must be > 0 MT."});
+    let lines = [`${tot} MT OF ${gv("f-grade").toUpperCase()} BUNKERED IN TANKS:`];
+    if(t1 && q1 > 0){
+      const nr1 = +(t1.rob + q1).toFixed(2);
+      if(nr1 > t1.cap) warnings.push({lvl:"warn", msg:`${tankLabel(t1)} exceeds capacity (${nr1} > ${t1.cap} MT)!`});
+      lines.push(`${q1} MT ADDED TO ${tankLabel(t1)} NOW CONTAINING ${nr1} MT`);
+      tankUpdates.push({id:t1.id, newRob:nr1});
+    }
+    if(t2 && q2 > 0){
+      const nr2 = +(t2.rob + q2).toFixed(2);
+      if(nr2 > t2.cap) warnings.push({lvl:"warn", msg:`${tankLabel(t2)} exceeds capacity (${nr2} > ${t2.cap} MT)!`});
+      lines.push(`${q2} MT ADDED TO ${tankLabel(t2)} NOW CONTAINING ${nr2} MT`);
+      tankUpdates.push({id:t2.id, newRob:nr2});
+    }
+    lines.push(sig);
+    rows.push({ date:mDate, code:"H", item:"26.1", text:gv("f-place").toUpperCase() });
+    rows.push({ date:"", code:"", item:"26.2", text:`START: ${gv("f-start").toUpperCase()} STOP: ${gv("f-stop").toUpperCase()}` });
+    rows.push({ date:"", code:"", item:isFO?"26.3":"26.4", text:lines.join("\n") });
+  } else if(opId === "4.3"){
+    const dst = getTank(gv("f-dst")), q = gn("f-qty");
+    const nr = dst ? +(dst.rob + q).toFixed(2) : q;
+    if(dst && nr > dst.cap) warnings.push({lvl:"danger", msg:`Tank overflow: ${nr} M³ > ${dst.cap} M³!`});
+    if(dst) tankUpdates.push({id:dst.id, newRob:nr});
+    rows.push({ date:mDate, code:"D", item:"13", text:`${q} M³ BILGE WATER FROM ENGINE ROOM BILGE WELLS` });
+    rows.push({ date:"", code:"", item:"14", text:`START: ${gv("f-tstart")} HRS, STOP: ${gv("f-tstop")} HRS` });
+    rows.push({ date:"", code:"", item:"15.3", text:`TO ${tankLabel(dst)} OF CAPACITY ${dst?dst.cap:0} M³, ${nr} M³ RETAINED IN TANK\n${sig}` });
+  } else if(opId === "4.4" || opId === "4.5"){
+    const src = opId==="4.4" ? getTank(gv("f-src")) : null;
+    const q = gn("f-qty");
+    const hrs = timeDiffHours(gv("f-tstart"), gv("f-tstop"));
+    const maxCap = +(hrs * state.ship.owsCap).toFixed(2);
+    if(state.ship.owsWaived) warnings.push({lvl:"danger", msg:"IOPP indicates 15 ppm OWS is WAIVED — overboard discharge NOT permitted!"});
+    if(!state.owsStatus.operational) warnings.push({lvl:"danger", msg:"OWS 15 ppm is currently logged as FAILED! Restore via 4.17a/b first."});
+    if(q > maxCap) warnings.push({lvl:"danger", msg:`PSC VIOLATION: Discharged qty (${q} M³) > Max OWS throughput (${maxCap} M³ = ${state.ship.owsCap} m³/h × ${hrs.toFixed(2)}h)!`});
+    let txt13 = `${q} M³ BILGE WATER FROM ENGINE-ROOM BILGE WELLS`;
+    if(src){
+      const nr = +(src.rob - q).toFixed(2);
+      if(nr < 0) warnings.push({lvl:"danger", msg:`Negative ROB (${nr} M³) in ${tankLabel(src)}!`});
+      tankUpdates.push({id:src.id, newRob:Math.max(0,nr)});
+      txt13 = `${q} M³ BILGE WATER FROM ${tankLabel(src)}\nOF CAPACITY ${src.cap} M³, ${Math.max(0,nr)} M³ RETAINED IN TANK`;
+    }
+    rows.push({ date:mDate, code:"D", item:"13", text:txt13 });
+    rows.push({ date:"", code:"", item:"14", text:`START: ${gv("f-tstart")} HRS, STOP: ${gv("f-tstop")} HRS` });
+    rows.push({ date:"", code:"", item:"15.1", text:`THROUGH 15 PPM EQUIPMENT\nPOSITION AT START: ${gv("f-pos1").toUpperCase()}\nPOSITION AT STOP: ${gv("f-pos2").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.6"){
+    const src = getTank(gv("f-src")), q = gn("f-qty");
+    const nr = src ? +(src.rob - q).toFixed(2) : 0;
+    if(nr < 0) warnings.push({lvl:"danger", msg:`Negative ROB (${nr} M³)!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nr)});
+    rows.push({ date:mDate, code:"D", item:"13", text:`${q} M³ BILGE WATER FROM ${tankLabel(src)} OF CAPACITY ${src?src.cap:0} M³, ${Math.max(0,nr)} M³ RETAINED IN TANK` });
+    rows.push({ date:"", code:"", item:"14", text:`START: ${gv("f-tstart")} HRS, STOP: ${gv("f-tstop")} HRS` });
+    rows.push({ date:"", code:"", item:"15.2", text:`TO PORT RECEPTION FACILITIES OF ${gv("f-port").toUpperCase()}, RECEIPT NO: ${gv("f-receipt").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.7"){
+    if(!state.ship.iopp323) warnings.push({lvl:"danger", msg:"IOPP Supplement 3.2.3 is NOT enabled in Vessel Settings! Slop transfer prohibited."});
+    const src = getTank(gv("f-src")), dst = getTank(gv("f-dst")), q = gn("f-qty");
+    const nrSrc = src ? +(src.rob - q).toFixed(2) : 0;
+    const nrDst = dst ? +(dst.rob + q).toFixed(2) : q;
+    if(nrSrc < 0) warnings.push({lvl:"danger", msg:`Negative ROB in ${tankLabel(src)}!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nrSrc)});
+    if(dst) tankUpdates.push({id:dst.id, newRob:nrDst});
+    rows.push({ date:mDate, code:"D", item:"13", text:`${q} M³ BILGE WATER FROM ${tankLabel(src)} OF CAPACITY ${src?src.cap:0} M³, ${Math.max(0,nrSrc)} M³ RETAINED IN TANK` });
+    rows.push({ date:"", code:"", item:"14", text:`START: ${gv("f-tstart")} HRS, STOP: ${gv("f-tstop")} HRS` });
+    rows.push({ date:"", code:"", item:"15.3", text:`TRANSFERRED TO ${tankLabel(dst)}, ${nrDst} M³ RETAINED IN TANK\n${sig}` });
+  } else if(opId === "4.8"){
+    document.querySelectorAll(".f-weekly-rob").forEach(inp => {
+      const tk = getTank(inp.dataset.tid);
+      const val = parseFloat(inp.value) || 0;
+      if(tk){
+        if(val > tk.cap) warnings.push({lvl:"warn", msg:`${tankLabel(tk)}: ${val} > ${tk.cap} M³`});
+        tankUpdates.push({id:tk.id, newRob:val});
+        rows.push({ date:mDate, code:"C", item:"11.1", text:tankLabel(tk) });
+        rows.push({ date:"", code:"", item:"11.2", text:`${tk.cap} M³` });
+        rows.push({ date:"", code:"", item:"11.3", text:`${val} M³\n${sig}` });
+      }
+    });
+  } else if(opId === "4.9"){
+    const dst = getTank(gv("f-dst")), q = gn("f-qty");
+    const nr = dst ? +(dst.rob + q).toFixed(2) : q;
+    if(dst && nr > dst.cap) warnings.push({lvl:"danger", msg:`Overflow in ${tankLabel(dst)} (${nr} > ${dst.cap} M³)!`});
+    if(dst) tankUpdates.push({id:dst.id, newRob:nr});
+    rows.push({ date:mDate, code:"C", item:"11.1", text:tankLabel(dst) });
+    rows.push({ date:"", code:"", item:"11.2", text:`${dst?dst.cap:0} M³` });
+    rows.push({ date:"", code:"", item:"11.3", text:`${nr} M³` });
+    rows.push({ date:"", code:"", item:"11.4", text:`${q} M³ COLLECTED FROM ${gv("f-from").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.10" || opId === "4.11"){
+    const src = getTank(gv("f-src")), dst = getTank(gv("f-dst")), q = gn("f-qty");
+    if(src && dst && src.id === dst.id) warnings.push({lvl:"danger", msg:"Source and destination tanks must be different."});
+    const nrS = src ? +(src.rob - q).toFixed(2) : 0;
+    const nrD = dst ? +(dst.rob + q).toFixed(2) : q;
+    if(nrS < 0) warnings.push({lvl:"danger", msg:`Negative ROB in ${tankLabel(src)}!`});
+    if(dst && nrD > dst.cap) warnings.push({lvl:"danger", msg:`Overflow in ${tankLabel(dst)}!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nrS)});
+    if(dst) tankUpdates.push({id:dst.id, newRob:nrD});
+    const txt = opId==="4.10"
+      ? `${q} M³ SLUDGE TRANSFERRED FROM ${tankLabel(src)}, ${Math.max(0,nrS)} M³ RETAINED TO ${tankLabel(dst)}, ${nrD} M³ RETAINED\n${sig}`
+      : `${q} M³ WATER DRAINED FROM ${tankLabel(src)}, ${Math.max(0,nrS)} M³ RETAINED TO ${tankLabel(dst)}, ${nrD} M³ RETAINED IN TANK\n${sig}`;
+    rows.push({ date:mDate, code:"C", item:"12.2", text:txt });
+  } else if(opId === "4.12"){
+    const src = getTank(gv("f-src")), q = gn("f-qty");
+    const nr = src ? +(src.rob - q).toFixed(2) : 0;
+    if(nr < 0) warnings.push({lvl:"danger", msg:`Negative ROB in ${tankLabel(src)}!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nr)});
+    rows.push({ date:mDate, code:"C", item:"12.4", text:`${q} M³ WATER EVAPORATED FROM ${tankLabel(src)}, ${Math.max(0,nr)} M³ RETAINED\n${sig}` });
+  } else if(opId === "4.13"){
+    if(!state.ship.iopp321) warnings.push({lvl:"danger", msg:"IOPP Supplement 3.2.1 is NOT enabled! Sludge incineration not permitted."});
+    const src = getTank(gv("f-src")), q = gn("f-qty"), hrs = gn("f-hrs");
+    const maxInc = +(hrs * state.ship.incCap).toFixed(2);
+    if(q > maxInc) warnings.push({lvl:"danger", msg:`PSC VIOLATION: Incinerated (${q} M³) > Max throughput (${maxInc} M³ = ${state.ship.incCap} m³/h × ${hrs}h)!`});
+    const nr = src ? +(src.rob - q).toFixed(2) : 0;
+    if(nr < 0) warnings.push({lvl:"danger", msg:`Negative ROB in ${tankLabel(src)}!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nr)});
+    rows.push({ date:mDate, code:"C", item:"12.3", text:`${q} M³ SLUDGE FROM ${tankLabel(src)}, ${Math.max(0,nr)} M³ RETAINED\nBURNED IN INCINERATOR FOR ${hrs} HOURS\n${sig}` });
+  } else if(opId === "4.14"){
+    const src = getTank(gv("f-src")), q = gn("f-qty");
+    const nr = src ? +(src.rob - q).toFixed(2) : 0;
+    if(nr < 0) warnings.push({lvl:"danger", msg:`Negative ROB in ${tankLabel(src)}!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nr)});
+    rows.push({ date:mDate, code:"C", item:"12.1", text:`${q} M³ SLUDGE FROM ${tankLabel(src)}, ${Math.max(0,nr)} M³ RETAINED TO "${gv("f-barge").toUpperCase()}" DURING PORT STAY AT ${gv("f-port").toUpperCase()}, RECEIPT NO: ${gv("f-receipt").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.15"){
+    if(!state.ship.iopp323) warnings.push({lvl:"danger", msg:"IOPP Supplement 3.2.3 is NOT enabled! Slop transfer not permitted."});
+    const src = getTank(gv("f-src")), dst = getTank(gv("f-dst")), q = gn("f-qty");
+    const nrS = src ? +(src.rob - q).toFixed(2) : 0, nrD = dst ? +(dst.rob + q).toFixed(2) : q;
+    if(nrS < 0) warnings.push({lvl:"danger", msg:`Negative ROB in ${tankLabel(src)}!`});
+    if(src) tankUpdates.push({id:src.id, newRob:Math.max(0,nrS)});
+    if(dst) tankUpdates.push({id:dst.id, newRob:nrD});
+    rows.push({ date:mDate, code:"C", item:"12.4", text:`${q} M³ SLUDGE FROM ${tankLabel(src)}, ${Math.max(0,nrS)} M³ RETAINED, TRANSFERRED TO ${tankLabel(dst)}, ${nrD} M³ RETAINED\n${sig}` });
+  } else if(opId === "4.16a"){
+    rows.push({ date:mDate, code:"F", item:"19", text:`${gv("f-tfail")} HRS` });
+    rows.push({ date:"", code:"", item:"20", text:gv("f-top").toUpperCase() });
+    rows.push({ date:"", code:"", item:"21", text:`${gv("f-reason").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.16b"){
+    rows.push({ date:mDate, code:"I", item:"", text:`OVERBOARD VALVE (VALVE NUMBER: ${gv("f-valve").toUpperCase()}) FROM 15 PPM BILGE WATER SEPARATOR SEALED, SEAL NO.: ${gv("f-seal").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.17a"){
+    rows.push({ date:mDate, code:"F", item:"19", text:gv("f-tfail").toUpperCase() });
+    rows.push({ date:"", code:"", item:"20", text:`${gv("f-trest")} HRS` });
+    rows.push({ date:"", code:"", item:"21", text:`${gv("f-reason").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.17b"){
+    rows.push({ date:mDate, code:"I", item:"", text:`OVERBOARD VALVE (VALVE NO.: ${gv("f-valve").toUpperCase()}) FROM 15 PPM BILGE WATER SEPARATOR WAS UNSEALED FOR NORMAL OPERATION OF THE 15 PPM BILGE WATER SEPARATOR, SEAL NO.: ${gv("f-seal").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.18a"){
+    const od = formatMarpolDate(gv("f-orig-date"));
+    rows.push({ date:`${od}(1)`, code:"I", item:"", text:`ENTRY PERTAINING TO AN EARLIER MISSED OPERATIONAL ENTRY` });
+    rows.push({ date:`${mDate}(2)`, code:gv("f-mcode").toUpperCase(), item:gv("f-mitem").toUpperCase(), text:`${gv("f-mtext").toUpperCase()}\nSIGNED(1): (${officer}) ${mDate}\nSIGNED(2): (${officer}) ${mDate}` });
+  } else if(opId === "4.19"){
+    const src = getTank(gv("f-src")), q = gn("f-qty");
+    const nr = src ? Math.max(0, +(src.rob - q).toFixed(2)) : 0;
+    if(src) tankUpdates.push({id:src.id, newRob:nr});
+    rows.push({ date:mDate, code:"I", item:"", text:`${q} MT OF ${gv("f-grade").toUpperCase()} DE-BUNKERED FROM TANKS: ${q} MT REMOVED FROM ${tankLabel(src)}, NOW CONTAINING ${nr} MT\nDE-BUNKERED TO ${gv("f-barge").toUpperCase()}\nSTART ${gv("f-start").toUpperCase()}, STOP ${gv("f-stop").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.20"){
+    rows.push({ date:mDate, code:gv("f-ccode").toUpperCase(), item:gv("f-citem").toUpperCase(), text:`(CONTINUED FROM PREVIOUS PAGE)\n${gv("f-ctext").toUpperCase()}\n${sig}` });
+  } else if(opId === "4.21"){
+    const dst = getTank(gv("f-dst")), q = gn("f-qty");
+    const nr = dst ? +(dst.rob + q).toFixed(2) : q;
+    if(dst) tankUpdates.push({id:dst.id, newRob:nr});
+    rows.push({ date:mDate, code:"I", item:"12.3", text:`${q} M³ BILGE WATER FROM BILGE SEPARATION UNIT TO ${tankLabel(dst)}, NOW ${nr} M³\nUNIT CLEANED AND REFILLED WITH WATER\n${sig}` });
+  } else if(opId === "I_VOL"){
+    rows.push({ date:mDate, code:"I", item:"", text:`${gv("f-ivol-txt").toUpperCase()}\n${sig}` });
+  } else if(opId === "A"){
+    const src = getTank(gv("f-src"));
+    rows.push({ date:mDate, code:"A", item:"1", text:tankLabel(src) });
+    rows.push({ date:"", code:"", item:"2", text:gv("f-a2").toUpperCase() });
+    rows.push({ date:"", code:"", item:"3/4", text:`${gv("f-a3").toUpperCase()}\n${gv("f-a4").toUpperCase()}\n${sig}` });
+  } else if(opId === "B"){
+    const src = getTank(gv("f-src"));
+    rows.push({ date:mDate, code:"B", item:"5-10", text:`TANK: ${tankLabel(src)}\nSTART: ${gv("f-b6").toUpperCase()} | STOP: ${gv("f-b7").toUpperCase()}\nSPEED/QTY: ${gv("f-b8").toUpperCase()}\nMETHOD: ${gv("f-b9").toUpperCase()}\n${sig}` });
+  } else if(opId === "E"){
+    rows.push({ date:mDate, code:"E", item:gv("f-eitem"), text:`${gv("f-etxt").toUpperCase()}\n${sig}` });
+  } else if(opId === "G"){
+    rows.push({ date:mDate, code:"G", item:"22-25", text:`TIME: ${gv("f-g22")} HRS\nPOSITION: ${gv("f-g23").toUpperCase()}\nQTY & OIL: ${gv("f-g24").toUpperCase()}\nCIRCUMSTANCES: ${gv("f-g25").toUpperCase()}\n${sig}` });
+  }
+
+  return { opId, dateIso, mDate, officer, rows, warnings, tankUpdates };
+}
+
+function updateOpPreview(){
+  const d = buildOpDraft();
+  const cBox = document.getElementById("op-checks");
+  cBox.innerHTML = d.warnings.map(w => `<div class="alert alert-${w.lvl}">⚠️ ${esc(w.msg)}</div>`).join("");
+  const preview = d.rows.map(r => `${(r.date||"").padEnd(13)} | ${(r.code||"").padEnd(4)} | ${(r.item||"").padEnd(5)} | ${r.text}`).join("\n");
+  document.getElementById("op-preview").textContent = preview;
+}
+
+function copyOpPreview(){
+  const txt = document.getElementById("op-preview").textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(currentLang==="fr"?"Aperçu copié !":"Preview copied!"));
+}
+
+function saveOperation(){
+  const d = buildOpDraft();
+  const hasDanger = d.warnings.some(w => w.lvl === "danger");
+  if(hasDanger && !confirm(currentLang==="fr" ? "Des alertes critiques MARPOL/PSC sont détectées. Confirmer malgré tout ?" : "Critical MARPOL/PSC warnings detected. Confirm anyway?")) return;
+
+  const entryId = "E" + Date.now();
+  state.entries.push({
+    id: entryId,
+    opId: d.opId,
+    dateIso: d.dateIso,
+    mDate: d.mDate,
+    code: d.rows[0]?.code || "I",
+    officer: d.officer,
+    rows: d.rows,
+    struck: false,
+    struckInfo: ""
+  });
+
+  // Update tanks ROB
+  d.tankUpdates.forEach(u => {
+    const tk = getTank(u.id);
+    if(tk) tk.rob = u.newRob;
+  });
+
+  // Update OWS live status
+  if(d.opId === "4.16a"){
+    state.owsStatus.operational = false;
+    state.owsStatus.failDate = d.mDate;
+    state.owsStatus.failTime = gv("f-tfail") + " HRS";
+    state.owsStatus.failReason = gv("f-reason").toUpperCase();
+  } else if(d.opId === "4.16b"){
+    state.owsStatus.sealed = true;
+    state.owsStatus.valveNo = gv("f-valve").toUpperCase();
+    state.owsStatus.sealNo = gv("f-seal").toUpperCase();
+  } else if(d.opId === "4.17a"){
+    state.owsStatus.operational = true;
+  } else if(d.opId === "4.17b"){
+    state.owsStatus.sealed = false;
+  }
+
+  saveState();
+  toast(currentLang==="fr" ? "Opération enregistrée dans le Registre ORB !" : "Operation recorded in ORB Register!");
+
+  if(d.opId === "4.16a" && confirm(currentLang==="fr" ? "Voulez-vous enregistrer immédiatement le scellement de la vanne overboard (4.16b) ?" : "Record overboard valve sealing (4.16b) now?")){
+    openOpPreset("4.16b"); return;
+  }
+  if(d.opId === "4.17a" && confirm(currentLang==="fr" ? "Voulez-vous enregistrer immédiatement le bris de scellé (4.17b) ?" : "Record breaking of overboard valve seal (4.17b) now?")){
+    openOpPreset("4.17b"); return;
+  }
+  switchView("register");
+}
+
+/* ===== DASHBOARD ===== */
+function getDaysSinceWeekly(){
+  const wEntries = state.entries.filter(e => !e.struck && e.opId === "4.8");
+  if(!wEntries.length) return null;
+  const last = wEntries[wEntries.length - 1];
+  const diff = Math.floor((new Date() - new Date(last.dateIso)) / 86400000);
+  return { days: diff, lastDate: last.mDate };
+}
+
+function updateHomeStats(){
+  document.getElementById("home-vessel-badge").textContent = `🚢 ${state.ship.name} • ${state.ship.company}`;
+  const owsEl = document.getElementById("home-stat-ows");
+  owsEl.textContent = state.owsStatus.operational ? "OK ✅" : "FAIL ⚠️";
+  owsEl.style.color = state.owsStatus.operational ? "#4ade80" : "#f87171";
+
+  const w = getDaysSinceWeekly();
+  const wEl = document.getElementById("home-stat-weekly");
+  if(!w){ wEl.textContent = "À faire"; wEl.style.color = "#fbbf24"; }
+  else {
+    const rem = 7 - w.days;
+    wEl.textContent = rem >= 0 ? `J-${rem}` : `Retard ${-rem}j`;
+    wEl.style.color = rem <= 1 ? "#f87171" : "#4ade80";
+  }
+  document.getElementById("home-stat-entries").textContent = state.entries.length;
+}
+
+function renderTankCard(tk){
+  const pct = tk.cap > 0 ? Math.min(100, Math.round((tk.rob / tk.cap) * 100)) : 0;
+  const col = pct >= 80 ? "var(--danger)" : pct >= 60 ? "var(--warn)" : "var(--ok)";
+  return `
+    <div class="tank-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="font-size:12.5px;">${esc(tk.name)}</strong>
+        <span class="badge ${pct>=80?'badge-danger':pct>=60?'badge-warn':'badge-ok'}">${pct}%</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(tk.frame || "—")} • Cap: ${tk.cap} ${tk.unit}</div>
+      <div class="tank-bar-bg"><div class="tank-bar-fill" style="width:${pct}%;background:${col};"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+        <span>ROB: ${tk.rob} ${tk.unit}</span>
+        ${pct >= 80 ? `<span style="color:var(--danger);font-size:11px;">⚠️ ≥ 80%</span>` : ""}
+      </div>
+    </div>`;
+}
+
+function renderDashboard(){
+  updateHomeStats();
+  const s = state.ship;
+  document.getElementById("dash-vessel-name").textContent = s.name;
+  document.getElementById("dash-vessel-meta").textContent = `${s.company} • IMO: ${s.imo} • Call Sign: ${s.callSign} • GT: ${s.gt}`;
+  document.getElementById("dash-vessel-cert").textContent = `IOPP: ${s.ioppNo} (Exp: ${s.ioppExp}) • ${s.officer}`;
+
+  // OWS Banner
+  const ows = state.owsStatus;
+  const owsBox = document.getElementById("dash-ows-banner");
+  if(ows.operational){
+    owsBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span class="badge badge-ok">● OWS 15 PPM OPÉRATIONNEL</span>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Vanne Overboard: <strong>${esc(s.owsValve)}</strong> • Débit max: <strong>${s.owsCap} m³/h</strong> ${s.owsWaived ? "• ⚠️ DISPENSE OWS" : ""}</div>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="openOpPreset('4.16a')">⚠️ Panne (4.16a)</button>
+      </div>`;
+  } else {
+    owsBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span class="badge badge-danger">● OWS 15 PPM EN PANNE</span>
+          <div style="font-size:11.5px;margin-top:4px;">Panne: ${esc(ows.failDate)} ${esc(ows.failTime)} — ${esc(ows.failReason)}<br>
+          Vanne <strong>${esc(ows.valveNo)}</strong>: ${ows.sealed ? `<span style="color:var(--warn);">SCELLÉE (N° ${esc(ows.sealNo)})</span>` : `<span style="color:var(--danger);">NON SCELLÉE — Faire 4.16b !</span>`}</div>
+        </div>
+        <div class="btn-row">
+          ${!ows.sealed ? `<button class="btn btn-sm btn-warn" onclick="openOpPreset('4.16b')">🔒 Sceller (4.16b)</button>` : ""}
+          <button class="btn btn-sm btn-ok" onclick="openOpPreset('4.17a')">✅ Rétablir (4.17a)</button>
+        </div>
+      </div>`;
+  }
+
+  // Weekly 4.8 card
+  const w = getDaysSinceWeekly();
+  const wBox = document.getElementById("dash-weekly-card");
+  if(!w){
+    wBox.innerHTML = `
+      <div class="card-title"><span>📅 ${currentLang==="fr"?"Relevé Hebdomadaire (4.8)":"Weekly Sludge Log (4.8)"}</span><span class="badge badge-warn">À faire</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Obligatoire 1 fois / semaine pour toutes les caisses IOPP Sec. 3.1.</div>
+      <button class="btn btn-sm btn-primary" onclick="openOpPreset('4.8')">✍️ Faire relevé 4.8</button>`;
+  } else {
+    const rem = 7 - w.days;
+    wBox.innerHTML = `
+      <div class="card-title"><span>📅 ${currentLang==="fr"?"Relevé Hebdo (4.8)":"Weekly Log (4.8)"}</span><span class="badge ${rem<=1?'badge-danger':'badge-ok'}">${rem>=0?`J-${rem}`:`Retard ${-rem}j`}</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Dernier relevé : <strong>${esc(w.lastDate)}</strong> (il y a ${w.days} j)</div>
+      <button class="btn btn-sm btn-primary" onclick="openOpPreset('4.8')">✍️ Nouveau relevé 4.8</button>`;
+  }
+
+  // Ports summary card
+  const lp = state.ports.last, np = state.ports.next;
+  document.getElementById("dash-ports-card").innerHTML = `
+    <div class="card-title"><span>⚓ ${currentLang==="fr"?"Ports de Décharge":"Discharge Ports"}</span><button class="btn btn-sm" onclick="switchView('ports')">Ouvrir</button></div>
+    <div style="font-size:12px;line-height:1.5;margin-bottom:8px;">
+      <div>✅ <strong>Dernier :</strong> ${esc(lp.port || "—")} ${lp.date ? `(${formatMarpolDate(lp.date)})` : ""}</div>
+      <div>🗓️ <strong>Prochain :</strong> ${esc(np.port || "—")} ${np.date ? `(${formatMarpolDate(np.date)})` : ""}</div>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="switchView('decl')">📋 Déclaration 2000/59/EU</button>`;
+
+  document.getElementById("dash-sludge-grid").innerHTML = tanksByGroup("sludge").map(renderTankCard).join("");
+  document.getElementById("dash-bilge-grid").innerHTML = tanksByGroup("bilge").map(renderTankCard).join("");
+  document.getElementById("dash-other-grid").innerHTML = state.tanks.filter(x=>["fo","lo","slop"].includes(x.group)).map(renderTankCard).join("");
+}
+
+/* ===== QUICK SHIP EDIT MODAL ===== */
+function openQuickShipModal(){
+  const s = state.ship;
+  openModal(`
+    <div class="card-title"><span>✏️ ${currentLang==="fr"?"Modifier les Informations du Navire":"Edit Vessel Particulars"}</span><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="grid-2">
+      <div class="field"><label>Navire</label><input id="qs-name" value="${esc(s.name)}"></div>
+      <div class="field"><label>Compagnie</label><input id="qs-company" value="${esc(s.company)}"></div>
+      <div class="field"><label>IMO</label><input id="qs-imo" value="${esc(s.imo)}"></div>
+      <div class="field"><label>Call Sign</label><input id="qs-cs" value="${esc(s.callSign)}"></div>
+      <div class="field"><label>Pavillon</label><input id="qs-flag" value="${esc(s.flag)}"></div>
+      <div class="field"><label>Port d'immatriculation</label><input id="qs-port" value="${esc(s.portRegistry)}"></div>
+      <div class="field"><label>GT</label><input type="number" id="qs-gt" value="${s.gt}"></div>
+      <div class="field"><label>Fuseau horaire</label><input id="qs-tz" value="${esc(s.timezone)}"></div>
+      <div class="field"><label>Officier responsable</label><input id="qs-off" value="${esc(s.officer)}"></div>
+      <div class="field"><label>Capitaine (Master)</label><input id="qs-mst" value="${esc(s.master)}"></div>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn btn-primary" onclick="saveQuickShip()">💾 Sauvegarder</button>
+      <button class="btn" onclick="closeModal();switchView('ship')">⚙️ Paramètres complets IOPP</button>
+    </div>`);
+}
+
+function saveQuickShip(){
+  const s = state.ship;
+  s.name = gv("qs-name").trim().toUpperCase() || s.name;
+  s.company = gv("qs-company").trim().toUpperCase() || s.company;
+  s.imo = gv("qs-imo").trim();
+  s.callSign = gv("qs-cs").trim().toUpperCase();
+  s.flag = gv("qs-flag").trim().toUpperCase();
+  s.portRegistry = gv("qs-port").trim().toUpperCase();
+  s.gt = parseInt(gv("qs-gt"),10) || s.gt;
+  s.timezone = gv("qs-tz").trim();
+  s.officer = gv("qs-off").trim().toUpperCase();
+  s.master = gv("qs-mst").trim().toUpperCase();
+  saveState();
+  closeModal();
+  renderAll();
+  toast(currentLang==="fr" ? "Informations du navire mises à jour !" : "Vessel details updated!");
+}
+
+/* ===== OFFICIAL REGISTER + PAGINATION + MASTER SIGN + 4.18b ===== */
+function renderRegister(){
+  const codeF = gv("reg-filter-code");
+  const qF = gv("reg-search").trim().toUpperCase();
+  const perPage = parseInt(state.ship.linesPerPage, 10) || 15;
+
+  const filtered = state.entries.filter(e => {
+    if(codeF && e.code !== codeF) return false;
+    if(qF){
+      const blob = (e.mDate + " " + e.code + " " + e.rows.map(r=>r.item+" "+r.text).join(" ")).toUpperCase();
+      if(!blob.includes(qF)) return false;
+    }
+    return true;
+  });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  if(regPage > totalPages) regPage = totalPages;
+  if(regPage < 1) regPage = 1;
+
+  document.getElementById("reg-page-info").textContent = `Page ${regPage}/${totalPages}`;
+  document.getElementById("reg-page-badge").textContent = `PAGE ${regPage} / ${totalPages}`;
+  document.getElementById("reg-ship-line").textContent = `${state.ship.name} • IMO: ${state.ship.imo} • CALL SIGN: ${state.ship.callSign} • FLAG: ${state.ship.flag}`;
+
+  const slice = filtered.slice((regPage - 1) * perPage, regPage * perPage);
+  const tbody = document.getElementById("reg-tbody");
+
+  if(!slice.length){
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted);">Aucune entrée enregistrée. Utilisez l'onglet Opérations pour créer votre première écriture MARPOL.</td></tr>`;
+  } else {
+    tbody.innerHTML = slice.map(e => {
+      return e.rows.map((r, idx) => `
+        <tr class="${e.struck ? 'struck' : ''}">
+          <td>${esc(r.date)}</td>
+          <td style="text-align:center;font-weight:800;">${esc(r.code)}</td>
+          <td style="text-align:center;">${esc(r.item)}</td>
+          <td style="white-space:pre-wrap;">${esc(r.text)}${e.struck && idx===e.rows.length-1 ? `\n[${esc(e.struckInfo)}]` : ""}</td>
+          ${idx === 0 ? `<td class="no-print" rowspan="${e.rows.length}" style="text-align:center;">
+            ${!e.struck ? `<button class="btn btn-sm btn-warn" onclick="openCorrect418b('${e.id}')" title="Correction réglementaire 4.18b">4.18b</button>` : `<span class="badge badge-danger">Barrée</span>`}
+          </td>` : ""}
+        </tr>`).join("");
+    }).join("");
+  }
+
+  const mSig = state.masterSignatures[regPage];
+  document.getElementById("reg-master-bar").innerHTML = mSig
+    ? `<div>✅ <strong>Signature of Master (Page ${regPage}):</strong> ${esc(mSig.master)} — ${esc(mSig.date)}</div>
+       <button class="btn btn-sm no-print" onclick="signMasterPage(${regPage})">✏️ Modifier</button>`
+    : `<div>✍️ <strong>Signature of Master (Page ${regPage}):</strong> <span style="color:var(--muted);">En attente de contre-signature</span></div>
+       <button class="btn btn-sm btn-primary no-print" onclick="signMasterPage(${regPage})">✍️ Contresigner Page ${regPage}</button>`;
+}
+
+function changeRegPage(delta){ regPage += delta; renderRegister(); }
+
+function signMasterPage(p){
+  const today = formatMarpolDate(new Date().toISOString().slice(0,10));
+  const m = prompt(currentLang==="fr" ? `Contre-signature du Capitaine pour la Page ${p} :` : `Master Countersignature for Page ${p}:`, state.ship.master);
+  if(!m) return;
+  state.masterSignatures[p] = { master: m.toUpperCase(), date: today };
+  saveState();
+  renderRegister();
+  toast(`Page ${p} contresignée par ${m.toUpperCase()}`);
+}
+
+function openCorrect418b(entryId){
+  const e = state.entries.find(x => x.id === entryId);
+  if(!e) return;
+  const origText = e.rows.map(r => r.text).join("\n");
+  openModal(`
+    <div class="card-title"><span>📝 Correction Réglementaire 4.18b (INTERTANKO)</span><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="alert alert-warn">Conformément au Guide 2021 (4.18b), l'entrée initiale n'est JAMAIS supprimée : elle est barrée d'un trait simple lisible, signée, puis suivie d'une nouvelle entrée Code I + écriture corrigée.</div>
+    <div class="grid-2">
+      <div class="field"><label>Code corrigé</label><input id="c418-code" value="${esc(e.code)}"></div>
+      <div class="field"><label>Item No. corrigé</label><input id="c418-item" value="${esc(e.rows[0]?.item || '')}"></div>
+    </div>
+    <div class="field"><label>Texte corrigé (MAJUSCULES)</label><textarea rows="4" id="c418-text">${esc(origText)}</textarea></div>
+    <div class="field"><label>Officier corrigeant (SIGNED 1)</label><input id="c418-off" value="${esc(state.ship.officer)}"></div>
+    <button class="btn btn-primary" onclick="applyCorrect418b('${e.id}')">✅ Appliquer Correction 4.18b</button>`);
+}
+
+function applyCorrect418b(entryId){
+  const e = state.entries.find(x => x.id === entryId);
+  if(!e) return;
+  const todayIso = new Date().toISOString().slice(0,10);
+  const todayM = formatMarpolDate(todayIso);
+  const off = (gv("c418-off") || state.ship.officer).toUpperCase();
+  e.struck = true;
+  e.struckInfo = `STRUCK THROUGH PER 4.18b — SIGNED: (${off}) ${todayM}`;
+
+  state.entries.push({
+    id: "E" + Date.now(),
+    opId: "4.18b",
+    dateIso: todayIso,
+    mDate: todayM,
+    code: "I",
+    officer: off,
+    struck: false,
+    struckInfo: "",
+    rows: [
+      { date:`${e.mDate}(1)`, code:"I", item:"", text:"ENTRY PERTAINING TO AN EARLIER INCORRECT OPERATIONAL ENTRY" },
+      { date:`${todayM}(2)`, code:gv("c418-code").toUpperCase(), item:gv("c418-item").toUpperCase(), text:`${gv("c418-text").toUpperCase()}\nSIGNED(1): (${off}) ${todayM}\nSIGNED(2): (${e.officer}) ${todayM}` }
+    ]
+  });
+  saveState();
+  closeModal();
+  renderRegister();
+  toast("Correction 4.18b appliquée (historique préservé) !");
+}
+
+function exportRegisterCSV(){
+  let csv = "Date,Code,Item No.,Record of Operations,Struck\n";
+  state.entries.forEach(e => {
+    e.rows.forEach(r => {
+      csv += [r.date, r.code, r.item, r.text.replace(/\n/g," | "), e.struck?"YES":"NO"]
+        .map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",") + "\n";
+    });
+  });
+  downloadTextFile(csv, `ORB_Part1_${state.ship.name.replace(/\s+/g,'_')}.csv`, "text/csv");
+}
+
+/* ===== DIRECTIVE 2000/59/EU WASTE DECLARATION ===== */
+let sigDrawing = false;
+
+function initSigCanvas(){
+  const canvas = document.getElementById("eu-sig-canvas");
+  if(!canvas || canvas.dataset.ready) return;
+  canvas.dataset.ready = "1";
+  const ctx = canvas.getContext("2d");
+  ctx.strokeStyle = "#001d4a";
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+
+  const pos = (ev) => {
+    const rect = canvas.getBoundingClientRect();
+    const p = ev.touches ? ev.touches[0] : ev;
+    return { x: (p.clientX - rect.left) * (canvas.width / rect.width), y: (p.clientY - rect.top) * (canvas.height / rect.height) };
+  };
+  const start = (ev) => { ev.preventDefault(); sigDrawing = true; const p = pos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const move = (ev) => { if(!sigDrawing) return; ev.preventDefault(); const p = pos(ev); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  const end = () => { if(!sigDrawing) return; sigDrawing = false; state.declDraft.sigDataUrl = canvas.toDataURL(); saveState(); };
+
+  canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
+  canvas.addEventListener("touchstart", start, {passive:false}); canvas.addEventListener("touchmove", move, {passive:false}); canvas.addEventListener("touchend", end);
+}
+
+function clearSigCanvas(){
+  const canvas = document.getElementById("eu-sig-canvas");
+  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+  state.declDraft.sigDataUrl = "";
+  saveState();
+}
+
+function toggleSigMode(){
+  state.declDraft.sigMode = state.declDraft.sigMode === "canvas" ? "text" : "canvas";
+  applySigModeUI();
+  saveState();
+}
+
+function applySigModeUI(){
+  const isCanvas = state.declDraft.sigMode !== "text";
+  document.getElementById("eu-sig-canvas-box").style.display = isCanvas ? "block" : "none";
+  document.getElementById("eu-sig-text").style.display = isCanvas ? "none" : "block";
+}
+
+function setEuDeliveryChoice(ch){
+  state.declDraft.choice = ch;
+  ["all","some","none"].forEach(k => {
+    const el = document.getElementById("eu-opt-" + k);
+    el.classList.toggle("selected", k === ch);
+    el.classList.toggle("struck", k !== ch);
+  });
+  saveState();
+}
+
+function renderDecl(){
+  initSigCanvas();
+  const d = state.declDraft;
+  document.getElementById("eu-port-dest").value = d.portDest || "GIBRALTAR";
+  document.getElementById("eu-f1").value = d.f1 || "";
+  document.getElementById("eu-f2").value = d.f2 || "";
+  document.getElementById("eu-f3").value = d.f3 || "";
+  document.getElementById("eu-f4").value = d.f4 || "";
+  document.getElementById("eu-f5").value = d.f5 || "";
+  document.getElementById("eu-f6").value = d.f6 || "";
+  document.getElementById("eu-f7").value = d.f7 || "";
+  document.getElementById("eu-sig-date").value = d.sigDate || formatMarpolDate(new Date().toISOString().slice(0,10));
+  document.getElementById("eu-sig-name").value = d.sigName || state.ship.officer;
+  document.getElementById("eu-sig-text").value = d.sigText || "";
+  setEuDeliveryChoice(d.choice || "some");
+  applySigModeUI();
+
+  if(d.sigDataUrl){
+    const img = new Image();
+    img.onload = () => {
+      const c = document.getElementById("eu-sig-canvas");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0);
+    };
+    img.src = d.sigDataUrl;
+  }
+
+  const tbody = document.getElementById("eu-table-body");
+  tbody.innerHTML = EU_ROWS.map(row => {
+    const rv = d.rows[row.key] || ["","","","",""];
+    return `
+      <tr>
+        <td class="type-col ${row.bold?'type-bold':''}" style="white-space:pre-line;">${esc(row.label)}</td>
+        ${[0,1,2,3,4].map(ci => `<td><input type="text" data-rkey="${row.key}" data-ci="${ci}" value="${esc(rv[ci]||'')}" oninput="updateEuCell(this)"></td>`).join("")}
+      </tr>`;
+  }).join("");
+
+  // Saved declarations list
+  const hEl = document.getElementById("decl-history-list");
+  if(!state.declHistory.length){
+    hEl.innerHTML = `<div style="font-size:12px;color:var(--muted);">Aucune déclaration archivée.</div>`;
+  } else {
+    hEl.innerHTML = state.declHistory.slice().reverse().map((item, idx) => `
+      <div class="tank-card" style="margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><strong>PORT OF ${esc(item.portDest)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(item.sigDate)} • ${esc(item.f1)}</span></div>
+        <button class="btn btn-sm" onclick="loadDeclHistory(${state.declHistory.length - 1 - idx})">Ouvrir</button>
+      </div>`).join("");
+  }
+}
+
+function updateEuCell(inp){
+  const k = inp.dataset.rkey, ci = parseInt(inp.dataset.ci, 10);
+  if(!state.declDraft.rows[k]) state.declDraft.rows[k] = ["","","","",""];
+  state.declDraft.rows[k][ci] = inp.value;
+  saveState();
+}
+
+function saveDeclDraft(){
+  const d = state.declDraft;
+  d.portDest = gv("eu-port-dest").toUpperCase();
+  d.f1 = gv("eu-f1"); d.f2 = gv("eu-f2"); d.f3 = gv("eu-f3"); d.f4 = gv("eu-f4");
+  d.f5 = gv("eu-f5"); d.f6 = gv("eu-f6"); d.f7 = gv("eu-f7");
+  d.sigDate = gv("eu-sig-date"); d.sigName = gv("eu-sig-name").toUpperCase(); d.sigText = gv("eu-sig-text");
+  saveState();
+}
+
+function syncDeclFromORB(){
+  const s = state.ship;
+  const d = state.declDraft;
+  d.f1 = `${s.name} / ${s.callSign} / IMO ${s.imo}`;
+  d.f2 = s.flag;
+  d.sigDate = formatMarpolDate(new Date().toISOString().slice(0,10));
+  d.sigName = s.officer;
+
+  // Sum Sludge (3.1) and Bilge (3.3)
+  const sl = tanksByGroup("sludge");
+  const slCap = +sl.reduce((a,b)=>a+b.cap,0).toFixed(2);
+  const slRob = +sl.reduce((a,b)=>a+b.rob,0).toFixed(2);
+  const slPct = slCap > 0 ? Math.round((slRob/slCap)*100) : 0;
+
+  const bg = tanksByGroup("bilge");
+  const bgCap = +bg.reduce((a,b)=>a+b.cap,0).toFixed(2);
+  const bgRob = +bg.reduce((a,b)=>a+b.rob,0).toFixed(2);
+  const bgPct = bgCap > 0 ? Math.round((bgRob/bgCap)*100) : 0;
+
+  if(!d.rows.sludge) d.rows.sludge = ["","","","",""];
+  d.rows.sludge[1] = `${slCap}`;
+  d.rows.sludge[2] = `${slRob} (${slPct}%)`;
+
+  if(!d.rows.bilge) d.rows.bilge = ["","","","",""];
+  d.rows.bilge[1] = `${bgCap}`;
+  d.rows.bilge[2] = `${bgRob} (${bgPct}%)`;
+
+  // Last disposal from ORB (4.6 or 4.14)
+  const lastDisp = [...state.entries].reverse().find(e => !e.struck && (e.opId === "4.6" || e.opId === "4.14"));
+  if(lastDisp){
+    d.f7 = `${lastDisp.mDate} (ORB ${lastDisp.opId})`;
+  } else if(state.ports.last.port){
+    d.f7 = `${state.ports.last.port} — ${formatMarpolDate(state.ports.last.date)}`;
+  }
+
+  saveState();
+  renderDecl();
+  toast(currentLang==="fr" ? "Déclaration synchronisée avec l'ORB et le Navire !" : "Declaration synced with ORB & Vessel!");
+}
+
+function syncDeclFromPorts(){
+  const lp = state.ports.last, np = state.ports.next;
+  const d = state.declDraft;
+  if(np.port){ d.portDest = np.port.toUpperCase(); d.f6 = np.port.toUpperCase(); }
+  if(np.date){ d.f3 = `${formatMarpolDate(np.date)} ${np.time || ""}`.trim(); }
+  if(lp.port){ d.f7 = `${lp.port.toUpperCase()} — ${formatMarpolDate(lp.date)}`; }
+  if(!d.rows.sludge) d.rows.sludge = ["","","","",""];
+  if(!d.rows.bilge) d.rows.bilge = ["","","","",""];
+  d.rows.sludge[0] = String(np.sludge || 0);
+  d.rows.bilge[0] = String(np.bilge || 0);
+  saveState();
+  renderDecl();
+  toast(currentLang==="fr" ? "Données importées depuis Ports de Décharge !" : "Imported from Discharge Ports!");
+}
+
+function saveDeclRecord(){
+  saveDeclDraft();
+  state.declHistory.push(JSON.parse(JSON.stringify(state.declDraft)));
+  saveState();
+  renderDecl();
+  toast(currentLang==="fr" ? "Déclaration archivée !" : "Declaration saved!");
+}
+
+function loadDeclHistory(index){
+  if(!state.declHistory[index]) return;
+  state.declDraft = JSON.parse(JSON.stringify(state.declHistory[index]));
+  saveState();
+  renderDecl();
+  toast("Déclaration chargée");
+}
+
+/* ===== DISCHARGE PORTS TRACKER ===== */
+function renderPorts(){
+  const lp = state.ports.last, np = state.ports.next;
+  document.getElementById("lp-port").value = lp.port || "";
+  document.getElementById("lp-date").value = lp.date || "";
+  document.getElementById("lp-time").value = lp.time || "10:00";
+  document.getElementById("lp-receipt").value = lp.receipt || "";
+  document.getElementById("lp-facility").value = lp.facility || "";
+  document.getElementById("lp-sludge").value = lp.sludge || 0;
+  document.getElementById("lp-bilge").value = lp.bilge || 0;
+  document.getElementById("lp-other").value = lp.other || 0;
+  document.getElementById("lp-garbage").value = lp.garbage || 0;
+
+  document.getElementById("np-port").value = np.port || "";
+  document.getElementById("np-date").value = np.date || "";
+  document.getElementById("np-time").value = np.time || "08:00";
+  document.getElementById("np-facility").value = np.facility || "";
+  document.getElementById("np-sludge").value = np.sludge || 0;
+  document.getElementById("np-bilge").value = np.bilge || 0;
+  document.getElementById("np-other").value = np.other || 0;
+  document.getElementById("np-garbage").value = np.garbage || 0;
+
+  const slCap = tanksByGroup("sludge").reduce((a,b)=>a+b.cap,0);
+  const slRob = tanksByGroup("sludge").reduce((a,b)=>a+b.rob,0);
+  const bgCap = tanksByGroup("bilge").reduce((a,b)=>a+b.cap,0);
+  const bgRob = tanksByGroup("bilge").reduce((a,b)=>a+b.rob,0);
+  document.getElementById("np-live-rob").innerHTML = `🛢️ ROB Actuel — Sludge: <strong>${slRob.toFixed(1)}/${slCap.toFixed(1)} m³ (${slCap?Math.round(slRob/slCap*100):0}%)</strong> • Bilge: <strong>${bgRob.toFixed(1)}/${bgCap.toFixed(1)} m³ (${bgCap?Math.round(bgRob/bgCap*100):0}%)</strong>`;
+
+  calcPortTotals();
+  updateNextCountdown();
+
+  const hist = state.ports.history;
+  const totSl = hist.reduce((a,x)=>a+(+x.sludge||0),0);
+  const totBg = hist.reduce((a,x)=>a+(+x.bilge||0),0);
+  document.getElementById("ports-kpis").innerHTML = `
+    <div class="tank-card"><div style="font-size:11px;color:var(--muted);">Escales décharge</div><strong style="font-size:16px;">${hist.length}</strong></div>
+    <div class="tank-card"><div style="font-size:11px;color:var(--muted);">Total Sludge débarqué</div><strong style="font-size:16px;">${totSl.toFixed(1)} m³</strong></div>
+    <div class="tank-card"><div style="font-size:11px;color:var(--muted);">Total Bilge débarqué</div><strong style="font-size:16px;">${totBg.toFixed(1)} m³</strong></div>`;
+
+  const tbody = document.getElementById("ports-history-tbody");
+  tbody.innerHTML = hist.length
+    ? hist.slice().reverse().map(x => `<tr>
+        <td>${esc(formatMarpolDate(x.date))}</td>
+        <td><strong>${esc(x.port)}</strong></td>
+        <td>${esc(x.facility)} ${x.receipt ? `(Rec: ${esc(x.receipt)})`:""}</td>
+        <td>${(+x.sludge||0).toFixed(1)}</td>
+        <td>${(+x.bilge||0).toFixed(1)}</td>
+        <td>${((+x.other||0)+(+x.garbage||0)).toFixed(1)}</td>
+        <td><strong>${((+x.sludge||0)+(+x.bilge||0)+(+x.other||0)+(+x.garbage||0)).toFixed(1)}</strong></td>
+      </tr>`).join("")
+    : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:14px;">Aucun historique enregistré.</td></tr>`;
+}
+
+function calcPortTotals(){
+  const lt = gn("lp-sludge")+gn("lp-bilge")+gn("lp-other")+gn("lp-garbage");
+  const nt = gn("np-sludge")+gn("np-bilge")+gn("np-other")+gn("np-garbage");
+  document.getElementById("lp-total-box").textContent = `Total déchargé : ${lt.toFixed(1)} m³`;
+  document.getElementById("np-total-box").textContent = `Total prévu : ${nt.toFixed(1)} m³`;
+}
+
+function updateNextCountdown(){
+  const d = gv("np-date");
+  const el = document.getElementById("np-countdown");
+  if(!d){ el.textContent = "—"; return; }
+  const days = Math.ceil((new Date(d) - new Date()) / 86400000);
+  el.textContent = days >= 0 ? `Dans ${days} j` : `Passé (${-days} j)`;
+}
+
+function savePortsData(which){
+  if(which === "last" || which === "all"){
+    state.ports.last = {
+      port: gv("lp-port").toUpperCase(), date: gv("lp-date"), time: gv("lp-time"),
+      receipt: gv("lp-receipt").toUpperCase(), facility: gv("lp-facility").toUpperCase(),
+      sludge: gn("lp-sludge"), bilge: gn("lp-bilge"), other: gn("lp-other"), garbage: gn("lp-garbage")
+    };
+  }
+  if(which === "next" || which === "all"){
+    state.ports.next = {
+      port: gv("np-port").toUpperCase(), date: gv("np-date"), time: gv("np-time"),
+      facility: gv("np-facility").toUpperCase(),
+      sludge: gn("np-sludge"), bilge: gn("np-bilge"), other: gn("np-other"), garbage: gn("np-garbage")
+    };
+  }
+  saveState();
+  renderPorts();
+  toast(currentLang==="fr" ? "Ports de décharge enregistrés !" : "Discharge ports saved!");
+}
+
+function completeNextPort(){
+  savePortsData("all");
+  const np = state.ports.next;
+  if(!np.port){ toast("Renseignez le nom du prochain port."); return; }
+  const rec = prompt(currentLang==="fr" ? "N° de Reçu / Certificat de décharge :" : "Discharge Receipt / Certificate No.:", "REC-" + new Date().getFullYear());
+  const completed = { ...np, receipt: (rec||"").toUpperCase(), date: np.date || new Date().toISOString().slice(0,10) };
+  state.ports.last = completed;
+  state.ports.history.push(completed);
+  state.ports.next = { port:"", date:"", time:"08:00", facility:"", sludge:0, bilge:0, other:0, garbage:0 };
+  saveState();
+  renderPorts();
+  toast(currentLang==="fr" ? "Décharge validée et archivée dans l'historique !" : "Discharge confirmed & archived!");
+}
+
+function importLastPortFromORB(){
+  const e = [...state.entries].reverse().find(x => !x.struck && (x.opId === "4.6" || x.opId === "4.14"));
+  if(!e){ toast("Aucune entrée 4.6 (Bilge) ou 4.14 (Sludge) trouvée dans l'ORB."); return; }
+  const blob = e.rows.map(r=>r.text).join(" ");
+  const qm = blob.match(/([0-9.]+)\s*M³/);
+  const qty = qm ? parseFloat(qm[1]) : 0;
+  const rm = blob.match(/RECEIPT NO:\s*([A-Z0-9\-\/]+)/i);
+  state.ports.last.date = e.dateIso;
+  if(rm) state.ports.last.receipt = rm[1];
+  if(e.opId === "4.14") state.ports.last.sludge = qty;
+  if(e.opId === "4.6") state.ports.last.bilge = qty;
+  saveState();
+  renderPorts();
+  toast(`Importé depuis ORB (${e.opId} — ${e.mDate}) !`);
+}
+
+function pushPortsToDecl(){
+  savePortsData("all");
+  syncDeclFromPorts();
+  switchView("decl");
+}
+
+function exportPortsCSV(){
+  let csv = "Date,Port,Facility,Receipt,Sludge_m3,Bilge_m3,Other_m3,Garbage_m3\n";
+  state.ports.history.forEach(x => {
+    csv += [formatMarpolDate(x.date), x.port, x.facility, x.receipt, x.sludge, x.bilge, x.other, x.garbage]
+      .map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",") + "\n";
+  });
+  downloadTextFile(csv, `Discharge_Ports_${state.ship.name.replace(/\s+/g,'_')}.csv`, "text/csv");
+}
+
+/* ===== GUIDE 2021 ===== */
+function selectGuideTab(tab, btn){
+  currentGuideTab = tab;
+  document.querySelectorAll("#view-guide .subtab").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  renderGuide();
+}
+
+function renderGuide(){
+  const el = document.getElementById("guide-content");
+  if(currentGuideTab === "sec4"){
+    el.innerHTML = OP_CATALOG.map(o => `
+      <div class="tank-card" style="margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span class="badge badge-info">Code ${o.code}</span> <strong>${esc(currentLang==="fr"?o.fr:o.en)}</strong>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px;">${esc(o.note)}</div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="openOpPreset('${o.id}')">Ouvrir</button>
+      </div>`).join("");
+  } else {
+    el.innerHTML = `<div style="font-size:13px;line-height:1.55;">${GUIDE_DATA[currentLang][currentGuideTab] || ""}</div>`;
+  }
+}
+
+/* ===== SHIP SETTINGS & TANK MANAGER ===== */
+function renderShipSettings(){
+  const s = state.ship;
+  document.getElementById("cfg-name").value = s.name;
+  document.getElementById("cfg-company").value = s.company;
+  document.getElementById("cfg-imo").value = s.imo;
+  document.getElementById("cfg-callsign").value = s.callSign;
+  document.getElementById("cfg-flag").value = s.flag;
+  document.getElementById("cfg-portreg").value = s.portRegistry;
+  document.getElementById("cfg-type").value = s.type;
+  document.getElementById("cfg-gt").value = s.gt;
+  document.getElementById("cfg-iopp").value = s.ioppNo;
+  document.getElementById("cfg-iopp-exp").value = s.ioppExp;
+  document.getElementById("cfg-officer").value = s.officer;
+  document.getElementById("cfg-master").value = s.master;
+  document.getElementById("cfg-tz").value = s.timezone;
+  document.getElementById("cfg-valve").value = s.owsValve;
+  document.getElementById("cfg-ows-cap").value = s.owsCap;
+  document.getElementById("cfg-inc-cap").value = s.incCap;
+  document.getElementById("cfg-lines-page").value = String(s.linesPerPage || 15);
+  document.getElementById("cfg-iopp-321").checked = !!s.iopp321;
+  document.getElementById("cfg-iopp-323").checked = !!s.iopp323;
+  document.getElementById("cfg-ows-waived").checked = !!s.owsWaived;
+
+  document.getElementById("cfg-tanks-list").innerHTML = state.tanks.map(tk => `
+    <div class="tank-card" style="margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="badge badge-info">${tk.group.toUpperCase()}</span>
+        <strong>${esc(tk.name)}</strong> (${esc(tk.frame||"—")})
+        <div style="font-size:11px;color:var(--muted);">Cap: ${tk.cap} ${tk.unit} • ROB: ${tk.rob} ${tk.unit}</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm" onclick="openTankModal('${tk.id}')">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteTank('${tk.id}')">🗑️</button>
+      </div>
+    </div>`).join("");
+}
+
+function saveShipForm(){
+  const s = state.ship;
+  s.name = gv("cfg-name").trim().toUpperCase();
+  s.company = gv("cfg-company").trim().toUpperCase();
+  s.imo = gv("cfg-imo").trim();
+  s.callSign = gv("cfg-callsign").trim().toUpperCase();
+  s.flag = gv("cfg-flag").trim().toUpperCase();
+  s.portRegistry = gv("cfg-portreg").trim().toUpperCase();
+  s.type = gv("cfg-type").trim().toUpperCase();
+  s.gt = parseInt(gv("cfg-gt"),10) || 0;
+  s.ioppNo = gv("cfg-iopp").trim().toUpperCase();
+  s.ioppExp = gv("cfg-iopp-exp");
+  s.officer = gv("cfg-officer").trim().toUpperCase();
+  s.master = gv("cfg-master").trim().toUpperCase();
+  s.timezone = gv("cfg-tz").trim();
+  s.owsValve = gv("cfg-valve").trim().toUpperCase();
+  s.owsCap = parseFloat(gv("cfg-ows-cap")) || 5;
+  s.incCap = parseFloat(gv("cfg-inc-cap")) || 0.12;
+  s.linesPerPage = parseInt(gv("cfg-lines-page"),10) || 15;
+  s.iopp321 = document.getElementById("cfg-iopp-321").checked;
+  s.iopp323 = document.getElementById("cfg-iopp-323").checked;
+  s.owsWaived = document.getElementById("cfg-ows-waived").checked;
+  saveState();
+  renderAll();
+  toast(currentLang==="fr" ? "Paramètres navire sauvegardés !" : "Vessel settings saved!");
+}
+
+function openTankModal(tid){
+  const tk = tid ? getTank(tid) : { id:"", group:"sludge", name:"", frame:"FR:00-00", cap:10, rob:0, unit:"M³" };
+  openModal(`
+    <div class="card-title"><span>🛢️ ${tid ? "Modifier la Caisse" : "Nouvelle Caisse"}</span><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="grid-2">
+      <div class="field"><label>Catégorie</label>
+        <select id="tm-grp">
+          <option value="sludge" ${tk.group==='sludge'?'selected':''}>IOPP 3.1 — Sludge</option>
+          <option value="bilge" ${tk.group==='bilge'?'selected':''}>IOPP 3.3 — Bilge</option>
+          <option value="fo" ${tk.group==='fo'?'selected':''}>Fuel Oil (HFO/MGO)</option>
+          <option value="lo" ${tk.group==='lo'?'selected':''}>Lube Oil (Bulk)</option>
+          <option value="slop" ${tk.group==='slop'?'selected':''}>Slop Tank</option>
+        </select>
+      </div>
+      <div class="field"><label>Unité</label>
+        <select id="tm-unit"><option value="M³" ${tk.unit==='M³'?'selected':''}>M³</option><option value="MT" ${tk.unit==='MT'?'selected':''}>MT</option></select>
+      </div>
+      <div class="field"><label>Nom exact (Certificat IOPP)</label><input id="tm-name" value="${esc(tk.name)}"></div>
+      <div class="field"><label>Couples (Frame, ex. FR:29-40)</label><input id="tm-frame" value="${esc(tk.frame)}"></div>
+      <div class="field"><label>Capacité Max</label><input type="number" step="0.1" id="tm-cap" value="${tk.cap}"></div>
+      <div class="field"><label>ROB Actuel</label><input type="number" step="0.1" id="tm-rob" value="${tk.rob}"></div>
+    </div>
+    <button class="btn btn-primary" onclick="saveTankModal('${tk.id}')">💾 Sauvegarder Caisse</button>`);
+}
+
+function saveTankModal(tid){
+  const data = {
+    id: tid || ("tk_" + Date.now()),
+    group: gv("tm-grp"),
+    unit: gv("tm-unit"),
+    name: gv("tm-name").trim().toUpperCase(),
+    frame: gv("tm-frame").trim().toUpperCase(),
+    cap: gn("tm-cap"),
+    rob: gn("tm-rob")
+  };
+  if(!data.name){ toast("Nom requis"); return; }
+  const idx = state.tanks.findIndex(x => x.id === data.id);
+  if(idx >= 0) state.tanks[idx] = data; else state.tanks.push(data);
+  saveState();
+  closeModal();
+  renderAll();
+  toast("Caisse enregistrée !");
+}
+
+function deleteTank(tid){
+  if(!confirm("Supprimer cette caisse ?")) return;
+  state.tanks = state.tanks.filter(x => x.id !== tid);
+  saveState();
+  renderAll();
+}
+
+/* ===== BACKUP / RESTORE & PRINT ===== */
+function downloadTextFile(content, filename, mime){
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function downloadBackupJSON(){
+  downloadTextFile(JSON.stringify(state, null, 2), `ORB_Backup_${state.ship.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.json`, "application/json");
+}
+
+function importBackupJSON(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      state = JSON.parse(r.result);
+      saveState();
+      renderAll();
+      toast("Sauvegarde restaurée !");
+    } catch(err){ toast("Fichier JSON invalide."); }
+  };
+  r.readAsText(f);
+}
+
+function openJsonTextModal(){
+  openModal(`
+    <div class="card-title"><span>📋 Sauvegarde / Restauration JSON (Android WebView)</span><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Copiez ce texte pour sauvegarder, ou collez votre JSON puis cliquez sur Restaurer :</label>
+    <textarea id="json-backup-ta" rows="10" style="font-family:monospace;font-size:11px;">${esc(JSON.stringify(state))}</textarea></div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(gv('json-backup-ta'));toast('JSON copié !')">📋 Copier JSON</button>
+      <button class="btn btn-warn btn-sm" onclick="restoreJsonFromText()">⬆️ Restaurer ce JSON</button>
+    </div>`);
+}
+
+function restoreJsonFromText(){
+  try {
+    state = JSON.parse(gv("json-backup-ta"));
+    saveState();
+    closeModal();
+    renderAll();
+    toast("Données restaurées avec succès !");
+  } catch(e){ toast("JSON invalide !"); }
+}
+
+function printSection(mode){
+  document.body.classList.remove("print-mode-orb","print-mode-decl","print-mode-ports");
+  document.body.classList.add("print-mode-" + mode);
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-mode-orb","print-mode-decl","print-mode-ports"), 500);
+  }, 100);
+}
+
+/* ===== MODAL & INIT ===== */
+function openModal(html){
+  document.getElementById("modal-content").innerHTML = html;
+  document.getElementById("modal-backdrop").classList.add("open");
+}
+function closeModal(){ document.getElementById("modal-backdrop").classList.remove("open"); }
+
+function renderAll(){
+  renderDashboard();
+  renderOpForm();
+  renderRegister();
+  renderDecl();
+  renderPorts();
+  renderGuide();
+  renderShipSettings();
+}
+
+(function init(){
+  loadState();
+  if(localStorage.getItem(KEY_THEME) === "light"){
+    document.body.classList.add("light");
+    document.getElementById("theme-btn").textContent = "🌙";
+  }
+  applyVisualAssets();
+  populateOpSelector();
+  applyLang();
+})();
+</script>
+</body>
+</html>
